@@ -1,0 +1,54 @@
+CORRECTION NOTE - Gallstone Highest Accuracy notebook (CORRECTED)
+
+What was wrong
+1. Stored vs recoded target. The UCI file stores 0 = gallstone present (161) and 1 = absent (158). The original notebook trained on that stored coding. Accuracy, AUROC and Brier are unchanged by flipping both labels, but F1 and AUPRC are class-specific: the original computed them for the ABSENT class (positive = 1 = absent) and the report presented them as if they were for gallstone-present. XGBoost test F1 0.8333 is absent-class F1; present-class F1 from the same confusion [[29,3],[7,25]] (rows true present/absent, present first) is 0.8529 (TP 29, FP 7, FN 3). TabICL post-hoc F1 0.8814 is likewise absent-class; present-class F1 from [[31,1],[6,26]] is 0.8986. This notebook reports F1 and AUPRC for the PRESENT class everywhere.
+2. Calibration. Sigmoid and isotonic calibrators were fitted on the same OOF predictions whose Brier was then reported (OOF Brier uncalibrated 0.1697, sigmoid 0.1697, isotonic 0.1521) - optimistic. This notebook uses cross-fitted (nested) calibration: the calibrator is fitted on inner OOF folds and evaluated on held-out outer folds (5 outer folds, stratified, seed 42, split on stored labels); cross-fitted Brier/ECE are reported, the method is chosen on train/CV only, and test Brier/ECE are reported for the chosen method only.
+3. Paths. Cell 0 downloaded from UCI and wrote to "Highest Accuracy Gallstone", while the data-understanding cells read gallstone.csv from "Gallstone Best Project FINAL". This notebook uses ONE source: the UCI download first, with a fallback to gallstone.csv in the SAME folder as the notebook output ("Gallstone Corrected Final"); the data-understanding cells now read from that same folder.
+4. TabICL separation. Two different TabICL results exist and are kept separate: (a) post-hoc TabICL in this notebook (TabICL v2, NO CV selection): test 87.50% (56/64), AUROC 0.915, F1 present 0.8788, AUPRC present 0.8819, Brier 0.1036, ECE 0.0619, confusion [[29,3],[5,27]] present-first. The original post-hoc run gave 89.06% (57/64), AUROC 0.9180, F1 present 0.8986, confusion [[31,1],[6,26]] - one patient differs; TabICL is a neural model (checkpoint re-downloaded, labels recoded), so its post-hoc numbers are not guaranteed to reproduce the original post-hoc run exactly; (b) CV-selected TabICL Rounds 1-2 (separate notebooks, TabICL v1): test 82.81% (53/64), AUROC 0.9014, F1 0.8308 (absent class; present-class F1 0.8254 from [[26,6],[5,27]]), winner by repeated 5-fold x3 CV. (a) is never presented as the CV-selected result and never replaces the XGBoost CV winner.
+
+How the correction was done (partition preservation)
+The stratified 80/20 split (seed 42, train 255 / test 64) is done FIRST on the stored coding, exactly as in the original Cell 0 (same X, y, test_size, random_state, stratify). Only the split targets are then recoded: y_tr = 1 - y_tr_stored, y_te = 1 - y_te_stored (1 = present). The same rule is used inside CV: folds are split on the stored train labels, and the fold targets are the recoded values of those same patients. Recoding BEFORE the split would put a different 64 patients in test, because sklearn stratified splitting shuffles each class in sorted-label order with one RNG; an external corrected package did exactly that and its test accuracy collapsed to 70.31% (winner XGB_d4_lr0.05, AUROC 0.7891) - that result is NOT adopted here. The partition is verified in the test cell: the stored-coding winner metrics reproduce the original exactly (test accuracy 0.8438, AUROC 0.9072, confusion [[29,3],[7,25]]); the run stops with an assertion if they do not. After recoding, accuracy/AUROC/Brier are unchanged and only F1/AUPRC change to the present class.
+The CV winner and all configs were frozen beforehand (XGBoost depth 3, lr 0.03, subsample 0.8, colsample 0.8, reg_lambda 1.0, early stopping; same other models/configs). No model, config or threshold was changed to improve test accuracy and the test was not tuned.
+
+Test re-evaluation disclosure
+The test set was already evaluated once with the stored coding. This run re-evaluates the SAME 64-patient test partition once, after correcting the label coding, with the winner and configs frozen beforehand. This is a scientific correction, not a new accuracy chase: 90% was not chased and no result was invented. TabPFN remains skipped (no token).
+
+Environment (this run)
+sklearn 1.6.1, xgboost 3.4.1
+Data source: UCI Gallstone 1150 (319 rows) via the Cell 0 download, with gallstone.csv fallback in the output folder.
+
+Outputs in this folder
+Gallstone_Highest_Accuracy_Notebook_CORRECTED.ipynb (executed, with outputs); gallstone_results.json (corrected); gallstone_curves.png (ROC/PR, present class); gallstone_confusion_winner_present.png; gallstone_confusion_tabicl_present.png; old_vs_new_table.txt; old_vs_new_table.csv; CORRECTION_NOTE.txt (this file).
+The IEEE report, final.zip and the supervisor email draft were NOT updated in this task.
+
+Old vs new headline numbers
+OLD vs NEW headline numbers - Gallstone Highest Accuracy (CORRECTED)
+Test n=64 (32 present, 32 absent). F1/AUPRC are for the PRESENT class (1) in the NEW column; in the OLD column they were for the ABSENT class (stored coding, 1=absent). Accuracy, AUROC, Brier are coding-invariant and must be unchanged.
+XGB winner test accuracy | 0.8438 | 0.8438 | must be unchanged (0.8438)
+XGB winner test AUROC | 0.9072 | 0.9072 | must be unchanged (0.9072)
+XGB winner test F1 | absent 0.8333 | present 0.8529 | present F1 from old confusion 0.8529
+XGB winner test AUPRC | absent 0.9267 | present 0.8459 | present-class AUPRC now
+XGB winner test Brier | 0.1215 | 0.1215 | must be unchanged (0.1215)
+XGB winner test ECE | 0.1299 | 0.1299 | reported as computed (ECE depends on binning, so it may differ slightly after relabelling)
+XGB winner test confusion (present-first) | [[29, 3], [7, 25]] | [[29, 3], [7, 25]] | must be identical [[29,3],[7,25]]
+XGB winner CV AUROC (train only) | 0.8459 | 0.8459 | must be unchanged (0.8459)
+XGB winner OOF F1 | absent 0.7668 | present 0.7704 | 
+XGB winner OOF Brier (uncalibrated) | 0.1697 | 0.1697 | must be unchanged (0.1697)
+Calibration cross-fitted Brier - sigmoid | 0.1697 (same-OOF, optimistic) | 0.1742 | NEW: 5 outer folds, held out per fold
+Calibration cross-fitted Brier - isotonic | 0.1521 (same-OOF, optimistic) | 0.1776 | NEW: 5 outer folds, held out per fold
+Calibration cross-fitted ECE - sigmoid | - | 0.0772 | NEW
+Calibration cross-fitted ECE - isotonic | - | 0.1601 | NEW
+Calibration method chosen (train/CV only) | isotonic (same-OOF Brier) | sigmoid | new choice by cross-fitted Brier
+Winner calibrated test Brier (chosen) | 0.1323 | 0.1328 | old: isotonic chosen on same-OOF
+Winner calibrated test ECE (chosen) | 0.0507 | 0.1647 | old: isotonic
+Winner calibrated test accuracy (chosen) | 0.8281 | 0.8594 | 
+Winner calibrated test AUROC (chosen) | 0.8911 | 0.9072 | 
+TabICL post-hoc (v2) test accuracy | 0.8906 | 0.875 | post-hoc re-run: 0.875 vs original 0.8906 (one patient differs; TabICL is a neural model)
+TabICL post-hoc (v2) test AUROC | 0.918 | 0.915 | post-hoc re-run: 0.915 vs original 0.9180 (one patient differs; TabICL is a neural model)
+TabICL post-hoc (v2) test F1 | absent 0.8814 | present 0.8788 | present F1 from old confusion 0.8986
+TabICL post-hoc (v2) test AUPRC | absent 0.9425 | present 0.8819 | present-class AUPRC now
+TabICL post-hoc (v2) test Brier | 0.1017 | 0.1036 | post-hoc re-run: 0.1036 vs original 0.1017 (one patient differs; TabICL is a neural model)
+TabICL post-hoc (v2) test ECE | 0.0964 | 0.0619 | 
+TabICL post-hoc (v2) test confusion (present-first) | [[31, 1], [6, 26]] | [[29, 3], [5, 27]] | post-hoc re-run: [[29,3],[5,27]] vs original [[31,1],[6,26]] (one patient differs)
+TabICL CV-selected (Rounds 1-2, v1, separate notebooks) | acc 0.8281, AUROC 0.9014, F1 absent 0.8308 | UNCHANGED - not re-run here; present F1 0.8254 | historical; keep separate from post-hoc
+TabPFN | skipped (no token) | skipped (no token) | no result invented

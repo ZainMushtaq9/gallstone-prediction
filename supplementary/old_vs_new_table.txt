@@ -1,0 +1,30 @@
+OLD vs NEW headline numbers - Gallstone Highest Accuracy (CORRECTED)
+Test n=64 (32 present, 32 absent). F1/AUPRC are for the PRESENT class (1) in the NEW column; in the OLD column they were for the ABSENT class (stored coding, 1=absent). Accuracy, AUROC, Brier are coding-invariant and must be unchanged.
+XGB winner test accuracy | 0.8438 | 0.8438 | must be unchanged (0.8438)
+XGB winner test AUROC | 0.9072 | 0.9072 | must be unchanged (0.9072)
+XGB winner test F1 | absent 0.8333 | present 0.8529 | present F1 from old confusion 0.8529
+XGB winner test AUPRC | absent 0.9267 | present 0.8459 | present-class AUPRC now
+XGB winner test Brier | 0.1215 | 0.1215 | must be unchanged (0.1215)
+XGB winner test ECE | 0.1299 | 0.1299 | reported as computed (ECE depends on binning, so it may differ slightly after relabelling)
+XGB winner test confusion (present-first) | [[29, 3], [7, 25]] | [[29, 3], [7, 25]] | must be identical [[29,3],[7,25]]
+XGB winner CV AUROC (train only) | 0.8459 | 0.8459 | must be unchanged (0.8459)
+XGB winner OOF F1 | absent 0.7668 | present 0.7704 | 
+XGB winner OOF Brier (uncalibrated) | 0.1697 | 0.1697 | must be unchanged (0.1697)
+Calibration cross-fitted Brier - sigmoid | 0.1697 (same-OOF, optimistic) | 0.1742 | NEW: 5 outer folds, held out per fold
+Calibration cross-fitted Brier - isotonic | 0.1521 (same-OOF, optimistic) | 0.1776 | NEW: 5 outer folds, held out per fold
+Calibration cross-fitted ECE - sigmoid | - | 0.0772 | NEW
+Calibration cross-fitted ECE - isotonic | - | 0.1601 | NEW
+Calibration method chosen (train/CV only) | isotonic (same-OOF Brier) | sigmoid | new choice by cross-fitted Brier
+Winner calibrated test Brier (chosen) | 0.1323 | 0.1328 | old: isotonic chosen on same-OOF
+Winner calibrated test ECE (chosen) | 0.0507 | 0.1647 | old: isotonic
+Winner calibrated test accuracy (chosen) | 0.8281 | 0.8594 | 
+Winner calibrated test AUROC (chosen) | 0.8911 | 0.9072 | 
+TabICL post-hoc (v2) test accuracy | 0.8906 | 0.875 | post-hoc re-run: 0.875 vs original 0.8906 (one patient differs; TabICL is a neural model)
+TabICL post-hoc (v2) test AUROC | 0.918 | 0.915 | post-hoc re-run: 0.915 vs original 0.9180 (one patient differs; TabICL is a neural model)
+TabICL post-hoc (v2) test F1 | absent 0.8814 | present 0.8788 | present F1 from old confusion 0.8986
+TabICL post-hoc (v2) test AUPRC | absent 0.9425 | present 0.8819 | present-class AUPRC now
+TabICL post-hoc (v2) test Brier | 0.1017 | 0.1036 | post-hoc re-run: 0.1036 vs original 0.1017 (one patient differs; TabICL is a neural model)
+TabICL post-hoc (v2) test ECE | 0.0964 | 0.0619 | 
+TabICL post-hoc (v2) test confusion (present-first) | [[31, 1], [6, 26]] | [[29, 3], [5, 27]] | post-hoc re-run: [[29,3],[5,27]] vs original [[31,1],[6,26]] (one patient differs)
+TabICL CV-selected (Rounds 1-2, v1, separate notebooks) | acc 0.8281, AUROC 0.9014, F1 absent 0.8308 | UNCHANGED - not re-run here; present F1 0.8254 | historical; keep separate from post-hoc
+TabPFN | skipped (no token) | skipped (no token) | no result invented
