@@ -1,0 +1,2773 @@
+{
+  "protocol": {
+    "data": "NHANES III ONLY (no UCI)",
+    "primary_population": 12815,
+    "train": 10252,
+    "test": 2563,
+    "seed": 42,
+    "selection": "train CV only; test evaluated ONCE for the winner",
+    "leakage_free": "split before preprocessing; imputation/scaling inside pipelines fit on train folds only; thresholds from train OOF only",
+    "no_zip": true,
+    "skipped_models": {
+      "TabPFN v2": "installed tabpfn 9.2.0; fit raises TabPFNLicenseError \u2014 PriorLabs license acceptance + API key required; no token requested",
+      "RealMLP": "cannot install: requires Python >=3.9,<3.12; venv is Python 3.12.3",
+      "dietary 24h recall": "CDC total-nutrient file not found after multiple URL attempts; HAN food-frequency items used as diet proxies",
+      "physical activity": "no leisure-activity items in the local NHANES III files"
+    }
+  },
+  "coverage": [
+    {
+      "variable": "UAP",
+      "label": "uric acid (mg/dL)",
+      "source": "lab",
+      "missing_pct": 5.6,
+      "n_sentinel_cleaned": 787,
+      "kept": true
+    },
+    {
+      "variable": "BUP",
+      "label": "BUN (mg/dL)",
+      "source": "lab",
+      "missing_pct": 5.6,
+      "n_sentinel_cleaned": 787,
+      "kept": true
+    },
+    {
+      "variable": "TBP",
+      "label": "total bilirubin (mg/dL)",
+      "source": "lab",
+      "missing_pct": 5.6,
+      "n_sentinel_cleaned": 787,
+      "kept": true
+    },
+    {
+      "variable": "FEP",
+      "label": "iron (ug/dL)",
+      "source": "lab",
+      "missing_pct": 4.2,
+      "n_sentinel_cleaned": 568,
+      "kept": true
+    },
+    {
+      "variable": "FRP",
+      "label": "ferritin (ng/mL)",
+      "source": "lab",
+      "missing_pct": 4.3,
+      "n_sentinel_cleaned": 595,
+      "kept": true
+    },
+    {
+      "variable": "TIP",
+      "label": "TIBC (ug/dL)",
+      "source": "lab",
+      "missing_pct": 4.3,
+      "n_sentinel_cleaned": 588,
+      "kept": true
+    },
+    {
+      "variable": "PXP",
+      "label": "transferrin saturation (%)",
+      "source": "lab",
+      "missing_pct": 4.4,
+      "n_sentinel_cleaned": 604,
+      "kept": true
+    },
+    {
+      "variable": "FOP",
+      "label": "folate (ng/mL)",
+      "source": "lab",
+      "missing_pct": 4.3,
+      "n_sentinel_cleaned": 589,
+      "kept": true
+    },
+    {
+      "variable": "RBP",
+      "label": "RBC folate (ng/mL)",
+      "source": "lab",
+      "missing_pct": 4.3,
+      "n_sentinel_cleaned": 588,
+      "kept": true
+    },
+    {
+      "variable": "VBP",
+      "label": "vitamin B12 (pg/mL)",
+      "source": "lab",
+      "missing_pct": 50.7,
+      "n_sentinel_cleaned": 224,
+      "kept": false
+    },
+    {
+      "variable": "VAP",
+      "label": "vitamin A (ug/dL)",
+      "source": "lab",
+      "missing_pct": 5.1,
+      "n_sentinel_cleaned": 703,
+      "kept": true
+    },
+    {
+      "variable": "VEP",
+      "label": "vitamin E (ug/dL)",
+      "source": "lab",
+      "missing_pct": 5.1,
+      "n_sentinel_cleaned": 703,
+      "kept": true
+    },
+    {
+      "variable": "SEP",
+      "label": "selenium (ng/mL)",
+      "source": "lab",
+      "missing_pct": 6.2,
+      "n_sentinel_cleaned": 851,
+      "kept": true
+    },
+    {
+      "variable": "SCP",
+      "label": "calcium (mg/dL)",
+      "source": "lab",
+      "missing_pct": 5.7,
+      "n_sentinel_cleaned": 788,
+      "kept": true
+    },
+    {
+      "variable": "PSP",
+      "label": "phosphorus (mg/dL)",
+      "source": "lab",
+      "missing_pct": 5.6,
+      "n_sentinel_cleaned": 787,
+      "kept": true
+    },
+    {
+      "variable": "NAPSI",
+      "label": "sodium (mmol/L)",
+      "source": "lab",
+      "missing_pct": 5.6,
+      "n_sentinel_cleaned": 787,
+      "kept": true
+    },
+    {
+      "variable": "SKPSI",
+      "label": "potassium (mmol/L)",
+      "source": "lab",
+      "missing_pct": 5.6,
+      "n_sentinel_cleaned": 787,
+      "kept": true
+    },
+    {
+      "variable": "CLPSI",
+      "label": "chloride (mmol/L)",
+      "source": "lab",
+      "missing_pct": 5.6,
+      "n_sentinel_cleaned": 787,
+      "kept": true
+    },
+    {
+      "variable": "C3PSI",
+      "label": "bicarbonate (mmol/L)",
+      "source": "lab",
+      "missing_pct": 5.7,
+      "n_sentinel_cleaned": 789,
+      "kept": true
+    },
+    {
+      "variable": "TPP",
+      "label": "total protein (g/dL)",
+      "source": "lab",
+      "missing_pct": 5.6,
+      "n_sentinel_cleaned": 787,
+      "kept": true
+    },
+    {
+      "variable": "AMP",
+      "label": "albumin (g/dL)",
+      "source": "lab",
+      "missing_pct": 5.6,
+      "n_sentinel_cleaned": 787,
+      "kept": true
+    },
+    {
+      "variable": "GBP",
+      "label": "globulin (g/dL)",
+      "source": "lab",
+      "missing_pct": 28.8,
+      "n_sentinel_cleaned": 787,
+      "kept": true
+    },
+    {
+      "variable": "GHP",
+      "label": "HbA1c (%)",
+      "source": "lab",
+      "missing_pct": 3.6,
+      "n_sentinel_cleaned": 498,
+      "kept": true
+    },
+    {
+      "variable": "I1P",
+      "label": "insulin (uU/mL)",
+      "source": "lab",
+      "missing_pct": 4.4,
+      "n_sentinel_cleaned": 608,
+      "kept": true
+    },
+    {
+      "variable": "AAP",
+      "label": "apolipoprotein AI (mg/dL)",
+      "source": "lab",
+      "missing_pct": 54.3,
+      "n_sentinel_cleaned": 464,
+      "kept": false
+    },
+    {
+      "variable": "ABP",
+      "label": "apolipoprotein B (mg/dL)",
+      "source": "lab",
+      "missing_pct": 54.1,
+      "n_sentinel_cleaned": 445,
+      "kept": false
+    },
+    {
+      "variable": "LPP",
+      "label": "lipoprotein(a) (mg/dL)",
+      "source": "lab",
+      "missing_pct": 50.8,
+      "n_sentinel_cleaned": 230,
+      "kept": false
+    },
+    {
+      "variable": "FBP",
+      "label": "fibrinogen (mg/dL)",
+      "source": "lab",
+      "missing_pct": 51.8,
+      "n_sentinel_cleaned": 411,
+      "kept": false
+    },
+    {
+      "variable": "WCP",
+      "label": "WBC count",
+      "source": "lab",
+      "missing_pct": 4.2,
+      "n_sentinel_cleaned": 585,
+      "kept": true
+    },
+    {
+      "variable": "RCP",
+      "label": "RBC count",
+      "source": "lab",
+      "missing_pct": 4.2,
+      "n_sentinel_cleaned": 586,
+      "kept": true
+    },
+    {
+      "variable": "HTP",
+      "label": "hematocrit (%)",
+      "source": "lab",
+      "missing_pct": 4.2,
+      "n_sentinel_cleaned": 586,
+      "kept": true
+    },
+    {
+      "variable": "PLP",
+      "label": "platelet count",
+      "source": "lab",
+      "missing_pct": 4.2,
+      "n_sentinel_cleaned": 586,
+      "kept": true
+    },
+    {
+      "variable": "LDPSI",
+      "label": "LDH (U/L)",
+      "source": "lab",
+      "missing_pct": 5.7,
+      "n_sentinel_cleaned": 788,
+      "kept": true
+    },
+    {
+      "variable": "OSPSI",
+      "label": "osmolality (mmol/Kg)",
+      "source": "lab",
+      "missing_pct": 28.8,
+      "n_sentinel_cleaned": 787,
+      "kept": true
+    },
+    {
+      "variable": "ACP",
+      "label": "alpha carotene (ug/dL)",
+      "source": "lab",
+      "missing_pct": 5.1,
+      "n_sentinel_cleaned": 703,
+      "kept": true
+    },
+    {
+      "variable": "BCP",
+      "label": "beta carotene (ug/dL)",
+      "source": "lab",
+      "missing_pct": 5.1,
+      "n_sentinel_cleaned": 703,
+      "kept": true
+    },
+    {
+      "variable": "LUP",
+      "label": "lutein/zeaxanthin (ug/dL)",
+      "source": "lab",
+      "missing_pct": 5.1,
+      "n_sentinel_cleaned": 703,
+      "kept": true
+    },
+    {
+      "variable": "LYP",
+      "label": "lycopene (ug/dL)",
+      "source": "lab",
+      "missing_pct": 5.1,
+      "n_sentinel_cleaned": 703,
+      "kept": true
+    },
+    {
+      "variable": "G1P",
+      "label": "plasma glucose (mg/dL)",
+      "source": "lab",
+      "missing_pct": 3.7,
+      "n_sentinel_cleaned": 507,
+      "kept": true
+    },
+    {
+      "variable": "DMPPIR",
+      "label": "poverty income ratio",
+      "source": "lab",
+      "missing_pct": 8.8,
+      "n_sentinel_cleaned": 1246,
+      "kept": true
+    },
+    {
+      "variable": "BMPBUTTO",
+      "label": "hip circumference (cm)",
+      "source": "exam",
+      "missing_pct": 3.1,
+      "n_sentinel_cleaned": 445,
+      "kept": true
+    },
+    {
+      "variable": "BMPARMC",
+      "label": "arm circ. (cm)",
+      "source": "exam",
+      "missing_pct": 2.9,
+      "n_sentinel_cleaned": 404,
+      "kept": true
+    },
+    {
+      "variable": "BMPTRI",
+      "label": "triceps skinfold (mm)",
+      "source": "exam",
+      "missing_pct": 3.4,
+      "n_sentinel_cleaned": 481,
+      "kept": true
+    },
+    {
+      "variable": "BMPSUB",
+      "label": "subscapular skinfold (mm)",
+      "source": "exam",
+      "missing_pct": 6.3,
+      "n_sentinel_cleaned": 905,
+      "kept": true
+    },
+    {
+      "variable": "BMPSUP",
+      "label": "suprailiac skinfold (mm)",
+      "source": "exam",
+      "missing_pct": 3.7,
+      "n_sentinel_cleaned": 524,
+      "kept": true
+    },
+    {
+      "variable": "BMPTHI",
+      "label": "thigh skinfold (mm)",
+      "source": "exam",
+      "missing_pct": 7.0,
+      "n_sentinel_cleaned": 996,
+      "kept": true
+    },
+    {
+      "variable": "BMPTHICI",
+      "label": "thigh circ. (cm)",
+      "source": "exam",
+      "missing_pct": 3.5,
+      "n_sentinel_cleaned": 502,
+      "kept": true
+    },
+    {
+      "variable": "BMPLEG",
+      "label": "upper leg length (cm)",
+      "source": "exam",
+      "missing_pct": 3.3,
+      "n_sentinel_cleaned": 460,
+      "kept": true
+    },
+    {
+      "variable": "BMPARML",
+      "label": "upper arm length (cm)",
+      "source": "exam",
+      "missing_pct": 2.8,
+      "n_sentinel_cleaned": 392,
+      "kept": true
+    },
+    {
+      "variable": "BMPSITHT",
+      "label": "sitting height (cm)",
+      "source": "exam",
+      "missing_pct": 1.4,
+      "n_sentinel_cleaned": 196,
+      "kept": true
+    },
+    {
+      "variable": "HAR1",
+      "label": "ever smoked 100+ cigarettes",
+      "source": "adult",
+      "missing_pct": 0.0,
+      "n_sentinel_cleaned": 0,
+      "kept": true
+    },
+    {
+      "variable": "HAR3",
+      "label": "smokes now",
+      "source": "adult",
+      "missing_pct": 48.7,
+      "n_sentinel_cleaned": 1,
+      "kept": false
+    },
+    {
+      "variable": "HAR4S",
+      "label": "cigarettes/day",
+      "source": "adult",
+      "missing_pct": 71.5,
+      "n_sentinel_cleaned": 32,
+      "kept": false
+    },
+    {
+      "variable": "HAR5",
+      "label": "years smoked this amount",
+      "source": "adult",
+      "missing_pct": 71.7,
+      "n_sentinel_cleaned": 63,
+      "kept": false
+    },
+    {
+      "variable": "HAN6HS",
+      "label": "beer times/month",
+      "source": "adult",
+      "missing_pct": 0.1,
+      "n_sentinel_cleaned": 15,
+      "kept": true
+    },
+    {
+      "variable": "HAN6IS",
+      "label": "wine times/month",
+      "source": "adult",
+      "missing_pct": 0.1,
+      "n_sentinel_cleaned": 12,
+      "kept": true
+    },
+    {
+      "variable": "HAN6JS",
+      "label": "hard liquor times/month",
+      "source": "adult",
+      "missing_pct": 0.1,
+      "n_sentinel_cleaned": 18,
+      "kept": true
+    },
+    {
+      "variable": "HAE2",
+      "label": "doctor told hypertension",
+      "source": "adult",
+      "missing_pct": 1.0,
+      "n_sentinel_cleaned": 23,
+      "kept": true
+    },
+    {
+      "variable": "HAE7",
+      "label": "doctor told high cholesterol",
+      "source": "adult",
+      "missing_pct": 52.0,
+      "n_sentinel_cleaned": 10,
+      "kept": false
+    },
+    {
+      "variable": "HAE5A",
+      "label": "taking BP medicine",
+      "source": "adult",
+      "missing_pct": 83.2,
+      "n_sentinel_cleaned": 15,
+      "kept": false
+    },
+    {
+      "variable": "HAC1A",
+      "label": "doctor told arthritis",
+      "source": "adult",
+      "missing_pct": 0.0,
+      "n_sentinel_cleaned": 2,
+      "kept": true
+    },
+    {
+      "variable": "HAC1D",
+      "label": "doctor told stroke",
+      "source": "adult",
+      "missing_pct": 0.0,
+      "n_sentinel_cleaned": 4,
+      "kept": true
+    },
+    {
+      "variable": "HAC1E",
+      "label": "doctor told asthma",
+      "source": "adult",
+      "missing_pct": 0.0,
+      "n_sentinel_cleaned": 1,
+      "kept": true
+    },
+    {
+      "variable": "HAC1F",
+      "label": "doctor told chronic bronchitis",
+      "source": "adult",
+      "missing_pct": 0.0,
+      "n_sentinel_cleaned": 1,
+      "kept": true
+    },
+    {
+      "variable": "HAC1G",
+      "label": "doctor told emphysema",
+      "source": "adult",
+      "missing_pct": 0.0,
+      "n_sentinel_cleaned": 4,
+      "kept": true
+    },
+    {
+      "variable": "HAC1M",
+      "label": "doctor told gout",
+      "source": "adult",
+      "missing_pct": 0.0,
+      "n_sentinel_cleaned": 2,
+      "kept": true
+    },
+    {
+      "variable": "HAC1O",
+      "label": "doctor told other cancer",
+      "source": "adult",
+      "missing_pct": 0.0,
+      "n_sentinel_cleaned": 2,
+      "kept": true
+    },
+    {
+      "variable": "HAX1A",
+      "label": "vitamins/minerals past month",
+      "source": "adult",
+      "missing_pct": 100.0,
+      "n_sentinel_cleaned": 0,
+      "kept": false
+    },
+    {
+      "variable": "HAX18A",
+      "label": "aspirin past month",
+      "source": "adult",
+      "missing_pct": 100.0,
+      "n_sentinel_cleaned": 0,
+      "kept": false
+    },
+    {
+      "variable": "HAN2CS",
+      "label": "processed meats times/month",
+      "source": "adult",
+      "missing_pct": 0.0,
+      "n_sentinel_cleaned": 7,
+      "kept": true
+    },
+    {
+      "variable": "HAN2ES",
+      "label": "beef times/month",
+      "source": "adult",
+      "missing_pct": 0.1,
+      "n_sentinel_cleaned": 10,
+      "kept": true
+    },
+    {
+      "variable": "HAN2FS",
+      "label": "pork/ham times/month",
+      "source": "adult",
+      "missing_pct": 0.0,
+      "n_sentinel_cleaned": 4,
+      "kept": true
+    },
+    {
+      "variable": "HAN2JS",
+      "label": "eggs times/month",
+      "source": "adult",
+      "missing_pct": 0.1,
+      "n_sentinel_cleaned": 14,
+      "kept": true
+    },
+    {
+      "variable": "HAN1GS",
+      "label": "cheese times/month",
+      "source": "adult",
+      "missing_pct": 0.1,
+      "n_sentinel_cleaned": 13,
+      "kept": true
+    },
+    {
+      "variable": "HAN1FS",
+      "label": "ice cream times/month",
+      "source": "adult",
+      "missing_pct": 0.1,
+      "n_sentinel_cleaned": 17,
+      "kept": true
+    },
+    {
+      "variable": "HAN2HS",
+      "label": "fish times/month",
+      "source": "adult",
+      "missing_pct": 0.0,
+      "n_sentinel_cleaned": 6,
+      "kept": true
+    },
+    {
+      "variable": "HAN2IS",
+      "label": "chicken/turkey times/month",
+      "source": "adult",
+      "missing_pct": 0.0,
+      "n_sentinel_cleaned": 6,
+      "kept": true
+    },
+    {
+      "variable": "HAN4HS",
+      "label": "tossed salad times/month",
+      "source": "adult",
+      "missing_pct": 0.1,
+      "n_sentinel_cleaned": 14,
+      "kept": true
+    },
+    {
+      "variable": "HAN4LS",
+      "label": "other vegetables times/month",
+      "source": "adult",
+      "missing_pct": 0.1,
+      "n_sentinel_cleaned": 15,
+      "kept": true
+    },
+    {
+      "variable": "HAN3CS",
+      "label": "citrus fruits times/month",
+      "source": "adult",
+      "missing_pct": 0.1,
+      "n_sentinel_cleaned": 10,
+      "kept": true
+    },
+    {
+      "variable": "HAN3FS",
+      "label": "other fruits times/month",
+      "source": "adult",
+      "missing_pct": 0.1,
+      "n_sentinel_cleaned": 15,
+      "kept": true
+    }
+  ],
+  "features": {
+    "n_36": 36,
+    "n_r3_new": 78,
+    "n_wide": 114,
+    "r3_features": [
+      "UAP",
+      "BUP",
+      "TBP",
+      "FEP",
+      "FRP",
+      "TIP",
+      "PXP",
+      "FOP",
+      "RBP",
+      "VAP",
+      "VEP",
+      "SEP",
+      "SCP",
+      "PSP",
+      "NAPSI",
+      "SKPSI",
+      "CLPSI",
+      "C3PSI",
+      "TPP",
+      "AMP",
+      "GBP",
+      "GHP",
+      "I1P",
+      "WCP",
+      "RCP",
+      "HTP",
+      "PLP",
+      "LDPSI",
+      "OSPSI",
+      "ACP",
+      "BCP",
+      "LUP",
+      "LYP",
+      "G1P",
+      "DMPPIR",
+      "BMPBUTTO",
+      "BMPARMC",
+      "BMPTRI",
+      "BMPSUB",
+      "BMPSUP",
+      "BMPTHI",
+      "BMPTHICI",
+      "BMPLEG",
+      "BMPARML",
+      "BMPSITHT",
+      "HAN6HS",
+      "HAN6IS",
+      "HAN6JS",
+      "HAN2CS",
+      "HAN2ES",
+      "HAN2FS",
+      "HAN2JS",
+      "HAN1GS",
+      "HAN1FS",
+      "HAN2HS",
+      "HAN2IS",
+      "HAN4HS",
+      "HAN4LS",
+      "HAN3CS",
+      "HAN3FS",
+      "skinfold_sum",
+      "bun_creat_ratio",
+      "alb_glob_ratio",
+      "current_smoker",
+      "pack_years",
+      "bp_meds",
+      "high_chol_told",
+      "alcohol_total",
+      "red_meat_freq",
+      "ever_smoker",
+      "hypertension",
+      "arthritis",
+      "stroke",
+      "asthma",
+      "bronchitis",
+      "emphysema",
+      "gout",
+      "other_cancer"
+    ]
+  },
+  "repeated_cv": {
+    "LR_tunedC_36": {
+      "cv_auroc_mean": 0.7534861818542039,
+      "cv_auroc_sd": 0.014200970816004186,
+      "cv_auprc_mean": 0.22466407310888828,
+      "cv_auprc_sd": 0.017048830896545575,
+      "seconds": 17.1
+    },
+    "Ensemble_36": {
+      "cv_auroc_mean": 0.7553060338157989,
+      "cv_auroc_sd": 0.013773262349987889,
+      "cv_auprc_mean": 0.2266922932809785,
+      "cv_auprc_sd": 0.019163617529807112,
+      "seconds": 195.9
+    },
+    "LR_tunedC_wide": {
+      "cv_auroc_mean": 0.7539155369462184,
+      "cv_auroc_sd": 0.015546738776792064,
+      "cv_auprc_mean": 0.22821290262730812,
+      "cv_auprc_sd": 0.013472504257558044,
+      "seconds": 21.6
+    },
+    "Ensemble_wide": {
+      "cv_auroc_mean": 0.7587184034795678,
+      "cv_auroc_sd": 0.014790289921114193,
+      "cv_auprc_mean": 0.23258502087644875,
+      "cv_auprc_sd": 0.015350757902252325,
+      "seconds": 341.0
+    },
+    "HistGB_wide": {
+      "cv_auroc_mean": 0.7338160920092345,
+      "cv_auroc_sd": 0.01922165027574465,
+      "cv_auprc_mean": 0.20493165652806003,
+      "cv_auprc_sd": 0.015994988116865956,
+      "seconds": 199.8
+    },
+    "HistGB_36": {
+      "cv_auroc_mean": 0.7244952381938276,
+      "cv_auroc_sd": 0.016643901418990036,
+      "cv_auprc_mean": 0.19671847165943698,
+      "cv_auprc_sd": 0.01662350746739714,
+      "seconds": 84.5
+    },
+    "ExtraTrees_wide": {
+      "cv_auroc_mean": 0.7523234341271668,
+      "cv_auroc_sd": 0.014890991865551664,
+      "cv_auprc_mean": 0.22033329443839467,
+      "cv_auprc_sd": 0.021635410795630448,
+      "seconds": 86.4
+    },
+    "SVM_RBF_wide": {
+      "cv_auroc_mean": 0.6841805585362578,
+      "cv_auroc_sd": 0.020953154183384386,
+      "cv_auprc_mean": 0.17785428391788669,
+      "cv_auprc_sd": 0.010465992721761028,
+      "seconds": 315.7
+    },
+    "KNN_wide": {
+      "cv_auroc_mean": 0.6735461094039273,
+      "cv_auroc_sd": 0.013832286626426726,
+      "cv_auprc_mean": 0.17242995070789152,
+      "cv_auprc_sd": 0.014533581129455752,
+      "seconds": 6.0
+    },
+    "GaussianNB_wide": {
+      "cv_auroc_mean": 0.50254829135052,
+      "cv_auroc_sd": 0.005798162809929958,
+      "cv_auprc_mean": 0.09008809624493089,
+      "cv_auprc_sd": 0.0009165433342236035,
+      "seconds": 1.4
+    }
+  },
+  "cv5_oof": {
+    "LR_tunedC_wide": {
+      "cv5_auroc_mean": 0.7528991169351449,
+      "cv5_auroc_sd": 0.017374508413578446,
+      "cv5_auprc_mean": 0.22864611744333668,
+      "cv5_auprc_sd": 0.01847998840510516,
+      "oof_auroc": 0.7522071459026538,
+      "oof_auprc": 0.22382629704947032,
+      "seconds": 9.5
+    },
+    "Ensemble_wide": {
+      "cv5_auroc_mean": 0.7583544143262606,
+      "cv5_auroc_sd": 0.017894471188686374,
+      "cv5_auprc_mean": 0.23212957251829902,
+      "cv5_auprc_sd": 0.023436969587486797,
+      "oof_auroc": 0.7578158492447323,
+      "oof_auprc": 0.22787740511874477,
+      "seconds": 106.7
+    },
+    "HistGB_wide": {
+      "cv5_auroc_mean": 0.7354522179846299,
+      "cv5_auroc_sd": 0.024033584711892816,
+      "cv5_auprc_mean": 0.2050170644766724,
+      "cv5_auprc_sd": 0.019027819568381375,
+      "oof_auroc": 0.7347882896952521,
+      "oof_auprc": 0.20004619268504484,
+      "seconds": 65.8
+    },
+    "ExtraTrees_wide": {
+      "cv5_auroc_mean": 0.7504637344611437,
+      "cv5_auroc_sd": 0.022142592553869203,
+      "cv5_auprc_mean": 0.2171057293637127,
+      "cv5_auprc_sd": 0.019740851318465858,
+      "oof_auroc": 0.7495014298077878,
+      "oof_auprc": 0.21100664412505574,
+      "seconds": 29.5
+    },
+    "SVM_RBF_wide": {
+      "cv5_auroc_mean": 0.6810369741029128,
+      "cv5_auroc_sd": 0.0315022108757132,
+      "cv5_auprc_mean": 0.17482690276714924,
+      "cv5_auprc_sd": 0.010619008673874296,
+      "oof_auroc": 0.6788492096387245,
+      "oof_auprc": 0.16856294264587526,
+      "seconds": 105.9
+    },
+    "KNN_wide": {
+      "cv5_auroc_mean": 0.6694504265825797,
+      "cv5_auroc_sd": 0.014252239210164535,
+      "cv5_auprc_mean": 0.17042125729836632,
+      "cv5_auprc_sd": 0.008644461640545914,
+      "oof_auroc": 0.6694422204803598,
+      "oof_auprc": 0.16588532606465345,
+      "seconds": 2.6
+    },
+    "GaussianNB_wide": {
+      "cv5_auroc_mean": 0.504032638743308,
+      "cv5_auroc_sd": 0.008888288048760977,
+      "cv5_auprc_mean": 0.09037373446429682,
+      "cv5_auprc_sd": 0.0013962412479990853,
+      "oof_auroc": 0.5041829762224137,
+      "oof_auprc": 0.09034908510419722,
+      "seconds": 0.6
+    },
+    "MLP_128_64_wide": {
+      "cv5_auroc_mean": 0.7164434743880861,
+      "cv5_auroc_sd": 0.02631667076522094,
+      "cv5_auprc_mean": 0.20967212310081335,
+      "cv5_auprc_sd": 0.019043581610809802,
+      "oof_auroc": 0.7135493452451531,
+      "oof_auprc": 0.2023513795869089,
+      "seconds": 16.8
+    },
+    "MLP_64_32_wide": {
+      "cv5_auroc_mean": 0.7044855387363986,
+      "cv5_auroc_sd": 0.028997682137305983,
+      "cv5_auprc_mean": 0.19853871289666367,
+      "cv5_auprc_sd": 0.042135750915740164,
+      "oof_auroc": 0.7037720646093337,
+      "oof_auprc": 0.18943681145450436,
+      "seconds": 10.6
+    },
+    "CalEnsemble_iso_wide": {
+      "cv5_auroc_mean": 0.7589671680496127,
+      "cv5_auroc_sd": 0.016721744856241658,
+      "cv5_auprc_mean": 0.23392439307745466,
+      "cv5_auprc_sd": 0.01975001369296521,
+      "oof_auroc": 0.7577843698055282,
+      "oof_auprc": 0.2285246278019626,
+      "seconds": 326.1
+    },
+    "FTTransformer_36": {
+      "cv5_auroc_mean": 0.7526059641648359,
+      "cv5_auroc_sd": 0.015051702388821314,
+      "cv5_auprc_mean": 0.22235063535301328,
+      "cv5_auprc_sd": 0.023080830850221678,
+      "oof_auroc": 0.7451730652124564,
+      "oof_auprc": 0.20111197217540733,
+      "seconds": 746.5
+    },
+    "LR_tunedC_36": {
+      "cv5_auroc_mean": 0.7538433190067184,
+      "cv5_auroc_sd": 0.017445777186513137,
+      "cv5_auprc_mean": 0.2244926331561239,
+      "cv5_auprc_sd": 0.02155911616319968,
+      "oof_auroc": 0.7527439286363444,
+      "oof_auprc": 0.21962452990262396,
+      "seconds": 6.2
+    },
+    "Ensemble_36": {
+      "cv5_auroc_mean": 0.7550403827189109,
+      "cv5_auroc_sd": 0.01731482373298293,
+      "cv5_auprc_mean": 0.2261940716900893,
+      "cv5_auprc_sd": 0.022690379922616927,
+      "oof_auroc": 0.7541421986895925,
+      "oof_auprc": 0.21944953349574509,
+      "seconds": 73.3
+    },
+    "Stacking_wide": {
+      "cv5_auroc_mean": 0.7616523969056976,
+      "cv5_auroc_sd": 0.018143603016798307,
+      "cv5_auprc_mean": 0.23409421406826328,
+      "cv5_auprc_sd": 0.026503724986195576,
+      "oof_auroc": 0.7606666039409693,
+      "oof_auprc": 0.22841286508043507,
+      "seconds": 775.7
+    }
+  },
+  "constrained_oof": [
+    {
+      "model": "LR_tunedC_wide",
+      "oof_auroc": 0.7522071459026538,
+      "oof_auprc": 0.22382629704947032,
+      "constr_sens30": {
+        "threshold": 0.20491660171485998,
+        "accuracy": 0.8580764728833399,
+        "sensitivity": 0.3003264417845484,
+        "specificity": 0.9129968927461695,
+        "f1": 0.2750373692077728,
+        "confusion": [
+          [
+            276,
+            643
+          ],
+          [
+            812,
+            8521
+          ]
+        ]
+      },
+      "constr_sens40": {
+        "threshold": 0.1635369048491987,
+        "accuracy": 0.8270581349980491,
+        "sensitivity": 0.4058759521218716,
+        "specificity": 0.868531018964963,
+        "f1": 0.29614926558158,
+        "confusion": [
+          [
+            373,
+            546
+          ],
+          [
+            1227,
+            8106
+          ]
+        ]
+      },
+      "constr_sens50": {
+        "threshold": 0.13080999089566356,
+        "accuracy": 0.7815060476004682,
+        "sensitivity": 0.500544069640914,
+        "specificity": 0.8091717561341476,
+        "f1": 0.2911392405063291,
+        "confusion": [
+          [
+            460,
+            459
+          ],
+          [
+            1781,
+            7552
+          ]
+        ]
+      },
+      "f1_optimal": {
+        "threshold": 0.15593131091182938,
+        "accuracy": 0.8169137729223566,
+        "sensitivity": 0.43307943416757344,
+        "specificity": 0.8547090967534555,
+        "f1": 0.29779274223718666,
+        "confusion": [
+          [
+            398,
+            521
+          ],
+          [
+            1356,
+            7977
+          ]
+        ]
+      },
+      "youden": {
+        "threshold": 0.06525469631977542,
+        "accuracy": 0.6140265314085056,
+        "sensitivity": 0.794341675734494,
+        "specificity": 0.5962712954034073,
+        "f1": 0.26952187557688756,
+        "confusion": [
+          [
+            730,
+            189
+          ],
+          [
+            3768,
+            5565
+          ]
+        ]
+      },
+      "at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.9089933671478736,
+        "sensitivity": 0.041349292709466814,
+        "specificity": 0.9944283724418729,
+        "f1": 0.0753221010901883,
+        "confusion": [
+          [
+            38,
+            881
+          ],
+          [
+            52,
+            9281
+          ]
+        ]
+      }
+    },
+    {
+      "model": "Ensemble_wide",
+      "oof_auroc": 0.7578158492447323,
+      "oof_auprc": 0.22787740511874477,
+      "constr_sens30": {
+        "threshold": 0.4186041003363377,
+        "accuracy": 0.8580764728833399,
+        "sensitivity": 0.3003264417845484,
+        "specificity": 0.9129968927461695,
+        "f1": 0.2750373692077728,
+        "confusion": [
+          [
+            276,
+            643
+          ],
+          [
+            812,
+            8521
+          ]
+        ]
+      },
+      "constr_sens40": {
+        "threshold": 0.3779640737117144,
+        "accuracy": 0.8320327740928599,
+        "sensitivity": 0.4058759521218716,
+        "specificity": 0.8739954998392799,
+        "f1": 0.30226904376012964,
+        "confusion": [
+          [
+            373,
+            546
+          ],
+          [
+            1176,
+            8157
+          ]
+        ]
+      },
+      "constr_sens50": {
+        "threshold": 0.33729679912329935,
+        "accuracy": 0.7949668357393679,
+        "sensitivity": 0.5059847660500544,
+        "specificity": 0.8234222650808958,
+        "f1": 0.30672823218997364,
+        "confusion": [
+          [
+            465,
+            454
+          ],
+          [
+            1648,
+            7685
+          ]
+        ]
+      },
+      "f1_optimal": {
+        "threshold": 0.3172031642818547,
+        "accuracy": 0.7746781115879828,
+        "sensitivity": 0.5603917301414582,
+        "specificity": 0.7957784206578806,
+        "f1": 0.3083832335329341,
+        "confusion": [
+          [
+            515,
+            404
+          ],
+          [
+            1906,
+            7427
+          ]
+        ]
+      },
+      "youden": {
+        "threshold": 0.19245232536473617,
+        "accuracy": 0.5905189231369489,
+        "sensitivity": 0.8302502720348205,
+        "specificity": 0.56691310403943,
+        "f1": 0.26659678546471,
+        "confusion": [
+          [
+            763,
+            156
+          ],
+          [
+            4042,
+            5291
+          ]
+        ]
+      },
+      "at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.8915333593445182,
+        "sensitivity": 0.14689880304678998,
+        "specificity": 0.9648558877102754,
+        "f1": 0.19536903039073805,
+        "confusion": [
+          [
+            135,
+            784
+          ],
+          [
+            328,
+            9005
+          ]
+        ]
+      }
+    },
+    {
+      "model": "HistGB_wide",
+      "oof_auroc": 0.7347882896952521,
+      "oof_auprc": 0.20004619268504484,
+      "constr_sens30": {
+        "threshold": 0.12304756413502482,
+        "accuracy": 0.8487124463519313,
+        "sensitivity": 0.30359085963003263,
+        "specificity": 0.902389371048966,
+        "f1": 0.26458036984352773,
+        "confusion": [
+          [
+            279,
+            640
+          ],
+          [
+            911,
+            8422
+          ]
+        ]
+      },
+      "constr_sens40": {
+        "threshold": 0.09331836270607301,
+        "accuracy": 0.8219859539602029,
+        "sensitivity": 0.4058759521218716,
+        "specificity": 0.862959391406836,
+        "f1": 0.29015947102294826,
+        "confusion": [
+          [
+            373,
+            546
+          ],
+          [
+            1279,
+            8054
+          ]
+        ]
+      },
+      "constr_sens50": {
+        "threshold": 0.0665492766479181,
+        "accuracy": 0.7795552087397581,
+        "sensitivity": 0.5038084874863983,
+        "specificity": 0.8067073824065145,
+        "f1": 0.290646578782172,
+        "confusion": [
+          [
+            463,
+            456
+          ],
+          [
+            1804,
+            7529
+          ]
+        ]
+      },
+      "f1_optimal": {
+        "threshold": 0.062208137652155424,
+        "accuracy": 0.7698010144362075,
+        "sensitivity": 0.5331882480957563,
+        "specificity": 0.7930997535626272,
+        "f1": 0.2934131736526946,
+        "confusion": [
+          [
+            490,
+            429
+          ],
+          [
+            1931,
+            7402
+          ]
+        ]
+      },
+      "youden": {
+        "threshold": 0.023749434243120128,
+        "accuracy": 0.5990050721810378,
+        "sensitivity": 0.780195865070729,
+        "specificity": 0.581163612986178,
+        "f1": 0.2586113615870153,
+        "confusion": [
+          [
+            717,
+            202
+          ],
+          [
+            3909,
+            5424
+          ]
+        ]
+      },
+      "at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.9090909090909091,
+        "sensitivity": 0.01088139281828074,
+        "specificity": 0.9975356262723669,
+        "f1": 0.02100840336134454,
+        "confusion": [
+          [
+            10,
+            909
+          ],
+          [
+            23,
+            9310
+          ]
+        ]
+      }
+    },
+    {
+      "model": "ExtraTrees_wide",
+      "oof_auroc": 0.7495014298077878,
+      "oof_auprc": 0.21100664412505574,
+      "constr_sens30": {
+        "threshold": 0.43855121553891163,
+        "accuracy": 0.8534920015606711,
+        "sensitivity": 0.3025027203482046,
+        "specificity": 0.9077467052394729,
+        "f1": 0.27016520894071916,
+        "confusion": [
+          [
+            278,
+            641
+          ],
+          [
+            861,
+            8472
+          ]
+        ]
+      },
+      "constr_sens40": {
+        "threshold": 0.40786848435987316,
+        "accuracy": 0.8291065158017947,
+        "sensitivity": 0.40369967355821545,
+        "specificity": 0.8709953926925962,
+        "f1": 0.297514033680834,
+        "confusion": [
+          [
+            371,
+            548
+          ],
+          [
+            1204,
+            8129
+          ]
+        ]
+      },
+      "constr_sens50": {
+        "threshold": 0.3739188512946808,
+        "accuracy": 0.7864806866952789,
+        "sensitivity": 0.500544069640914,
+        "specificity": 0.8146362370084645,
+        "f1": 0.2959150852364104,
+        "confusion": [
+          [
+            460,
+            459
+          ],
+          [
+            1730,
+            7603
+          ]
+        ]
+      },
+      "f1_optimal": {
+        "threshold": 0.36411009565132335,
+        "accuracy": 0.7757510729613734,
+        "sensitivity": 0.5386289445048966,
+        "specificity": 0.7990999678559949,
+        "f1": 0.3010033444816054,
+        "confusion": [
+          [
+            495,
+            424
+          ],
+          [
+            1875,
+            7458
+          ]
+        ]
+      },
+      "youden": {
+        "threshold": 0.3204500766190583,
+        "accuracy": 0.7091299258681233,
+        "sensitivity": 0.6692056583242655,
+        "specificity": 0.7130611807564556,
+        "f1": 0.292022792022792,
+        "confusion": [
+          [
+            615,
+            304
+          ],
+          [
+            2678,
+            6655
+          ]
+        ]
+      },
+      "at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.890167772142021,
+        "sensitivity": 0.13492927094668117,
+        "specificity": 0.964534447658845,
+        "f1": 0.1804949053857351,
+        "confusion": [
+          [
+            124,
+            795
+          ],
+          [
+            331,
+            9002
+          ]
+        ]
+      }
+    },
+    {
+      "model": "SVM_RBF_wide",
+      "oof_auroc": 0.6788492096387245,
+      "oof_auprc": 0.16856294264587526,
+      "constr_sens30": {
+        "threshold": 0.12326232569892855,
+        "accuracy": 0.8206203667577058,
+        "sensitivity": 0.3003264417845484,
+        "specificity": 0.8718525661630773,
+        "f1": 0.23086574654956085,
+        "confusion": [
+          [
+            276,
+            643
+          ],
+          [
+            1196,
+            8137
+          ]
+        ]
+      },
+      "constr_sens40": {
+        "threshold": 0.10725513068446683,
+        "accuracy": 0.7816035895435037,
+        "sensitivity": 0.40369967355821545,
+        "specificity": 0.8188149576770599,
+        "f1": 0.24890976182489097,
+        "confusion": [
+          [
+            371,
+            548
+          ],
+          [
+            1691,
+            7642
+          ]
+        ]
+      },
+      "constr_sens50": {
+        "threshold": 0.09480801334145984,
+        "accuracy": 0.7239563012095201,
+        "sensitivity": 0.500544069640914,
+        "specificity": 0.7459552126861674,
+        "f1": 0.24533333333333332,
+        "confusion": [
+          [
+            460,
+            459
+          ],
+          [
+            2371,
+            6962
+          ]
+        ]
+      },
+      "f1_optimal": {
+        "threshold": 0.11028396343347914,
+        "accuracy": 0.7915528677331253,
+        "sensitivity": 0.3895538628944505,
+        "specificity": 0.8311368263152256,
+        "f1": 0.2509638976515948,
+        "confusion": [
+          [
+            358,
+            561
+          ],
+          [
+            1576,
+            7757
+          ]
+        ]
+      },
+      "youden": {
+        "threshold": 0.09032522644600668,
+        "accuracy": 0.6969371829886851,
+        "sensitivity": 0.55930359085963,
+        "specificity": 0.7104896603450124,
+        "f1": 0.24860943168077387,
+        "confusion": [
+          [
+            514,
+            405
+          ],
+          [
+            2702,
+            6631
+          ]
+        ]
+      },
+      "at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.9094810768630511,
+        "sensitivity": 0.01088139281828074,
+        "specificity": 0.9979642130076074,
+        "f1": 0.02109704641350211,
+        "confusion": [
+          [
+            10,
+            909
+          ],
+          [
+            19,
+            9314
+          ]
+        ]
+      }
+    },
+    {
+      "model": "KNN_wide",
+      "oof_auroc": 0.6694422204803598,
+      "oof_auprc": 0.16588532606465345,
+      "constr_sens30": {
+        "threshold": 0.1588508601501989,
+        "accuracy": 0.8184744440109247,
+        "sensitivity": 0.3025027203482046,
+        "specificity": 0.869281045751634,
+        "f1": 0.2300372362432768,
+        "confusion": [
+          [
+            278,
+            641
+          ],
+          [
+            1220,
+            8113
+          ]
+        ]
+      },
+      "constr_sens40": {
+        "threshold": 0.12204236981396112,
+        "accuracy": 0.7715567694108466,
+        "sensitivity": 0.40369967355821545,
+        "specificity": 0.8077788492446158,
+        "f1": 0.24059662775616084,
+        "confusion": [
+          [
+            371,
+            548
+          ],
+          [
+            1794,
+            7539
+          ]
+        ]
+      },
+      "constr_sens50": {
+        "threshold": 0.11833789750792036,
+        "accuracy": 0.7243464689816621,
+        "sensitivity": 0.5027203482045702,
+        "specificity": 0.7461695060537876,
+        "f1": 0.2464,
+        "confusion": [
+          [
+            462,
+            457
+          ],
+          [
+            2369,
+            6964
+          ]
+        ]
+      },
+      "f1_optimal": {
+        "threshold": 0.11821912638118423,
+        "accuracy": 0.7229808817791651,
+        "sensitivity": 0.5092491838955386,
+        "specificity": 0.744026572377585,
+        "f1": 0.2478813559322034,
+        "confusion": [
+          [
+            468,
+            451
+          ],
+          [
+            2389,
+            6944
+          ]
+        ]
+      },
+      "youden": {
+        "threshold": 0.07826812074847056,
+        "accuracy": 0.5740343347639485,
+        "sensitivity": 0.7105549510337323,
+        "specificity": 0.5605914496946319,
+        "f1": 0.23021329102767496,
+        "confusion": [
+          [
+            653,
+            266
+          ],
+          [
+            4101,
+            5232
+          ]
+        ]
+      },
+      "at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.9103589543503706,
+        "sensitivity": 0.0,
+        "specificity": 1.0,
+        "f1": 0.0,
+        "confusion": [
+          [
+            0,
+            919
+          ],
+          [
+            0,
+            9333
+          ]
+        ]
+      }
+    },
+    {
+      "model": "GaussianNB_wide",
+      "oof_auroc": 0.5041829762224137,
+      "oof_auprc": 0.09034908510419722,
+      "constr_sens30": {
+        "threshold": 0.9999999999999777,
+        "accuracy": 0.12065938353492002,
+        "sensitivity": 0.9717083786724701,
+        "specificity": 0.03685845923068681,
+        "f1": 0.1653550597166929,
+        "confusion": [
+          [
+            893,
+            26
+          ],
+          [
+            8989,
+            344
+          ]
+        ]
+      },
+      "constr_sens40": {
+        "threshold": 0.9999999999999777,
+        "accuracy": 0.12065938353492002,
+        "sensitivity": 0.9717083786724701,
+        "specificity": 0.03685845923068681,
+        "f1": 0.1653550597166929,
+        "confusion": [
+          [
+            893,
+            26
+          ],
+          [
+            8989,
+            344
+          ]
+        ]
+      },
+      "constr_sens50": {
+        "threshold": 0.9999999999999777,
+        "accuracy": 0.12065938353492002,
+        "sensitivity": 0.9717083786724701,
+        "specificity": 0.03685845923068681,
+        "f1": 0.1653550597166929,
+        "confusion": [
+          [
+            893,
+            26
+          ],
+          [
+            8989,
+            344
+          ]
+        ]
+      },
+      "f1_optimal": {
+        "threshold": 0.9999999999999777,
+        "accuracy": 0.12065938353492002,
+        "sensitivity": 0.9717083786724701,
+        "specificity": 0.03685845923068681,
+        "f1": 0.1653550597166929,
+        "confusion": [
+          [
+            893,
+            26
+          ],
+          [
+            8989,
+            344
+          ]
+        ]
+      },
+      "youden": {
+        "threshold": 0.9999999999999777,
+        "accuracy": 0.12065938353492002,
+        "sensitivity": 0.9717083786724701,
+        "specificity": 0.03685845923068681,
+        "f1": 0.1653550597166929,
+        "confusion": [
+          [
+            893,
+            26
+          ],
+          [
+            8989,
+            344
+          ]
+        ]
+      },
+      "at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.1035895435037066,
+        "sensitivity": 0.984766050054407,
+        "specificity": 0.016822029358191364,
+        "f1": 0.16454545454545455,
+        "confusion": [
+          [
+            905,
+            14
+          ],
+          [
+            9176,
+            157
+          ]
+        ]
+      }
+    },
+    {
+      "model": "MLP_128_64_wide",
+      "oof_auroc": 0.7135493452451531,
+      "oof_auprc": 0.2023513795869089,
+      "constr_sens30": {
+        "threshold": 0.20790687509474132,
+        "accuracy": 0.8457861880608661,
+        "sensitivity": 0.3014145810663765,
+        "specificity": 0.8993892639022822,
+        "f1": 0.2594847775175644,
+        "confusion": [
+          [
+            277,
+            642
+          ],
+          [
+            939,
+            8394
+          ]
+        ]
+      },
+      "constr_sens40": {
+        "threshold": 0.16266336406426463,
+        "accuracy": 0.7987709715177527,
+        "sensitivity": 0.4015233949945593,
+        "specificity": 0.8378870673952641,
+        "f1": 0.26347732952516956,
+        "confusion": [
+          [
+            369,
+            550
+          ],
+          [
+            1513,
+            7820
+          ]
+        ]
+      },
+      "constr_sens50": {
+        "threshold": 0.13346284438787945,
+        "accuracy": 0.7568279360124853,
+        "sensitivity": 0.5027203482045702,
+        "specificity": 0.781849351762563,
+        "f1": 0.2704126426690079,
+        "confusion": [
+          [
+            462,
+            457
+          ],
+          [
+            2036,
+            7297
+          ]
+        ]
+      },
+      "f1_optimal": {
+        "threshold": 0.14679343902382397,
+        "accuracy": 0.7769215762777995,
+        "sensitivity": 0.4613710554951034,
+        "specificity": 0.8079931426122362,
+        "f1": 0.2704944178628389,
+        "confusion": [
+          [
+            424,
+            495
+          ],
+          [
+            1792,
+            7541
+          ]
+        ]
+      },
+      "youden": {
+        "threshold": 0.07497136274042615,
+        "accuracy": 0.6225126804525947,
+        "sensitivity": 0.7018498367791077,
+        "specificity": 0.6147005250187507,
+        "f1": 0.25,
+        "confusion": [
+          [
+            645,
+            274
+          ],
+          [
+            3596,
+            5737
+          ]
+        ]
+      },
+      "at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.9099687865782287,
+        "sensitivity": 0.02176278563656148,
+        "specificity": 0.9974284795885567,
+        "f1": 0.04153686396677051,
+        "confusion": [
+          [
+            20,
+            899
+          ],
+          [
+            24,
+            9309
+          ]
+        ]
+      }
+    },
+    {
+      "model": "MLP_64_32_wide",
+      "oof_auroc": 0.7037720646093337,
+      "oof_auprc": 0.18943681145450436,
+      "constr_sens30": {
+        "threshold": 0.1706587718210552,
+        "accuracy": 0.8380803745610612,
+        "sensitivity": 0.3003264417845484,
+        "specificity": 0.8910318225650916,
+        "f1": 0.24954792043399637,
+        "confusion": [
+          [
+            276,
+            643
+          ],
+          [
+            1017,
+            8316
+          ]
+        ]
+      },
+      "constr_sens40": {
+        "threshold": 0.13965617838929079,
+        "accuracy": 0.7985758876316816,
+        "sensitivity": 0.40043525571273125,
+        "specificity": 0.837779920711454,
+        "f1": 0.26276329882184934,
+        "confusion": [
+          [
+            368,
+            551
+          ],
+          [
+            1514,
+            7819
+          ]
+        ]
+      },
+      "constr_sens50": {
+        "threshold": 0.11004255807748457,
+        "accuracy": 0.7441474834178697,
+        "sensitivity": 0.5016322089227421,
+        "specificity": 0.7680274295510554,
+        "f1": 0.2600846262341326,
+        "confusion": [
+          [
+            461,
+            458
+          ],
+          [
+            2165,
+            7168
+          ]
+        ]
+      },
+      "f1_optimal": {
+        "threshold": 0.13116618407249114,
+        "accuracy": 0.7864806866952789,
+        "sensitivity": 0.4309031556039173,
+        "specificity": 0.8214936247723132,
+        "f1": 0.2656826568265683,
+        "confusion": [
+          [
+            396,
+            523
+          ],
+          [
+            1666,
+            7667
+          ]
+        ]
+      },
+      "youden": {
+        "threshold": 0.06281285997881626,
+        "accuracy": 0.5919820522824815,
+        "sensitivity": 0.7268770402611534,
+        "specificity": 0.5786992392585449,
+        "f1": 0.24207283928247872,
+        "confusion": [
+          [
+            668,
+            251
+          ],
+          [
+            3932,
+            5401
+          ]
+        ]
+      },
+      "at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.9090909090909091,
+        "sensitivity": 0.017410228509249184,
+        "specificity": 0.9968927461695061,
+        "f1": 0.03319502074688797,
+        "confusion": [
+          [
+            16,
+            903
+          ],
+          [
+            29,
+            9304
+          ]
+        ]
+      }
+    },
+    {
+      "model": "Stacking_wide",
+      "oof_auroc": 0.7606666039409693,
+      "oof_auprc": 0.22841286508043507,
+      "constr_sens30": {
+        "threshold": 0.20002150467829735,
+        "accuracy": 0.860807647288334,
+        "sensitivity": 0.3014145810663765,
+        "specificity": 0.9158898532090431,
+        "f1": 0.2796567390206966,
+        "confusion": [
+          [
+            277,
+            642
+          ],
+          [
+            785,
+            8548
+          ]
+        ]
+      },
+      "constr_sens40": {
+        "threshold": 0.17226723392732274,
+        "accuracy": 0.8372024970737417,
+        "sensitivity": 0.40696409140369966,
+        "specificity": 0.8795671273974071,
+        "f1": 0.3094745552337609,
+        "confusion": [
+          [
+            374,
+            545
+          ],
+          [
+            1124,
+            8209
+          ]
+        ]
+      },
+      "constr_sens50": {
+        "threshold": 0.14012545557324566,
+        "accuracy": 0.7945766679672259,
+        "sensitivity": 0.5038084874863983,
+        "specificity": 0.8232079717132754,
+        "f1": 0.3054089709762533,
+        "confusion": [
+          [
+            463,
+            456
+          ],
+          [
+            1650,
+            7683
+          ]
+        ]
+      },
+      "f1_optimal": {
+        "threshold": 0.16233561624987997,
+        "accuracy": 0.8253999219664456,
+        "sensitivity": 0.4385201305767138,
+        "specificity": 0.8634951248258866,
+        "f1": 0.31047765793528503,
+        "confusion": [
+          [
+            403,
+            516
+          ],
+          [
+            1274,
+            8059
+          ]
+        ]
+      },
+      "youden": {
+        "threshold": 0.08017382592286151,
+        "accuracy": 0.6596761607491222,
+        "sensitivity": 0.7421109902067464,
+        "specificity": 0.6515589842494375,
+        "f1": 0.28106325983927466,
+        "confusion": [
+          [
+            682,
+            237
+          ],
+          [
+            3252,
+            6081
+          ]
+        ]
+      },
+      "at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.9100663285212641,
+        "sensitivity": 0.006528835690968444,
+        "specificity": 0.9990356798457087,
+        "f1": 0.01284796573875803,
+        "confusion": [
+          [
+            6,
+            913
+          ],
+          [
+            9,
+            9324
+          ]
+        ]
+      }
+    },
+    {
+      "model": "CalEnsemble_iso_wide",
+      "oof_auroc": 0.7577843698055282,
+      "oof_auprc": 0.2285246278019626,
+      "constr_sens30": {
+        "threshold": 0.200109593125981,
+        "accuracy": 0.8583690987124464,
+        "sensitivity": 0.3068552774755169,
+        "specificity": 0.9126754526947392,
+        "f1": 0.27976190476190477,
+        "confusion": [
+          [
+            282,
+            637
+          ],
+          [
+            815,
+            8518
+          ]
+        ]
+      },
+      "constr_sens40": {
+        "threshold": 0.17353891136469454,
+        "accuracy": 0.8318376902067889,
+        "sensitivity": 0.4047878128400435,
+        "specificity": 0.8738883531554699,
+        "f1": 0.3014586709886548,
+        "confusion": [
+          [
+            372,
+            547
+          ],
+          [
+            1177,
+            8156
+          ]
+        ]
+      },
+      "constr_sens50": {
+        "threshold": 0.15314922480620155,
+        "accuracy": 0.7992586812329302,
+        "sensitivity": 0.5027203482045702,
+        "specificity": 0.8284581592199721,
+        "f1": 0.30985915492957744,
+        "confusion": [
+          [
+            462,
+            457
+          ],
+          [
+            1601,
+            7732
+          ]
+        ]
+      },
+      "f1_optimal": {
+        "threshold": 0.14731441762150735,
+        "accuracy": 0.7927233710495513,
+        "sensitivity": 0.5223068552774756,
+        "specificity": 0.8193506910961106,
+        "f1": 0.31118314424635335,
+        "confusion": [
+          [
+            480,
+            439
+          ],
+          [
+            1686,
+            7647
+          ]
+        ]
+      },
+      "youden": {
+        "threshold": 0.07648424740385024,
+        "accuracy": 0.6090518923136949,
+        "sensitivity": 0.808487486398259,
+        "specificity": 0.5894139076395586,
+        "f1": 0.27047688387331636,
+        "confusion": [
+          [
+            743,
+            176
+          ],
+          [
+            3832,
+            5501
+          ]
+        ]
+      },
+      "at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.9105540382364417,
+        "sensitivity": 0.01088139281828074,
+        "specificity": 0.9991428265295189,
+        "f1": 0.021344717182497332,
+        "confusion": [
+          [
+            10,
+            909
+          ],
+          [
+            8,
+            9325
+          ]
+        ]
+      }
+    },
+    {
+      "model": "FTTransformer_36",
+      "oof_auroc": 0.7451730652124564,
+      "oof_auprc": 0.20111197217540733,
+      "constr_sens30": {
+        "threshold": 0.7007221063725034,
+        "accuracy": 0.8538821693328131,
+        "sensitivity": 0.30467899891186073,
+        "specificity": 0.9079609986070931,
+        "f1": 0.272108843537415,
+        "confusion": [
+          [
+            280,
+            639
+          ],
+          [
+            859,
+            8474
+          ]
+        ]
+      },
+      "constr_sens40": {
+        "threshold": 0.664657922103889,
+        "accuracy": 0.8215957861880608,
+        "sensitivity": 0.40369967355821545,
+        "specificity": 0.8627450980392157,
+        "f1": 0.2886036561649164,
+        "confusion": [
+          [
+            371,
+            548
+          ],
+          [
+            1281,
+            8052
+          ]
+        ]
+      },
+      "constr_sens50": {
+        "threshold": 0.6240853398764941,
+        "accuracy": 0.7845298478345689,
+        "sensitivity": 0.5038084874863983,
+        "specificity": 0.8121718632808315,
+        "f1": 0.2953748006379585,
+        "confusion": [
+          [
+            463,
+            456
+          ],
+          [
+            1753,
+            7580
+          ]
+        ]
+      },
+      "f1_optimal": {
+        "threshold": 0.6347022112863402,
+        "accuracy": 0.7936987904799063,
+        "sensitivity": 0.485310119695321,
+        "specificity": 0.8240651451837565,
+        "f1": 0.29664117060192885,
+        "confusion": [
+          [
+            446,
+            473
+          ],
+          [
+            1642,
+            7691
+          ]
+        ]
+      },
+      "youden": {
+        "threshold": 0.4572601987119006,
+        "accuracy": 0.6443620756925478,
+        "sensitivity": 0.7540805223068553,
+        "specificity": 0.6335583413693346,
+        "f1": 0.27543720190779014,
+        "confusion": [
+          [
+            693,
+            226
+          ],
+          [
+            3420,
+            5913
+          ]
+        ]
+      },
+      "at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.6773312524385485,
+        "sensitivity": 0.705114254624592,
+        "specificity": 0.6745955212686168,
+        "f1": 0.28149435273675066,
+        "confusion": [
+          [
+            648,
+            271
+          ],
+          [
+            3037,
+            6296
+          ]
+        ]
+      }
+    },
+    {
+      "model": "LR_tunedC_36",
+      "oof_auroc": 0.7527439286363444,
+      "oof_auprc": 0.21962452990262396,
+      "constr_sens30": {
+        "threshold": 0.19381202469629946,
+        "accuracy": 0.8560280920795942,
+        "sensitivity": 0.3025027203482046,
+        "specificity": 0.9105325190185364,
+        "f1": 0.2736220472440945,
+        "confusion": [
+          [
+            278,
+            641
+          ],
+          [
+            835,
+            8498
+          ]
+        ]
+      },
+      "constr_sens40": {
+        "threshold": 0.15667361395771312,
+        "accuracy": 0.8217908700741319,
+        "sensitivity": 0.4047878128400435,
+        "specificity": 0.8628522447230258,
+        "f1": 0.2893815635939323,
+        "confusion": [
+          [
+            372,
+            547
+          ],
+          [
+            1280,
+            8053
+          ]
+        ]
+      },
+      "constr_sens50": {
+        "threshold": 0.13410034272695118,
+        "accuracy": 0.7895044869293796,
+        "sensitivity": 0.5038084874863983,
+        "specificity": 0.8176363441551484,
+        "f1": 0.3002594033722438,
+        "confusion": [
+          [
+            463,
+            456
+          ],
+          [
+            1702,
+            7631
+          ]
+        ]
+      },
+      "f1_optimal": {
+        "threshold": 0.11996166892060207,
+        "accuracy": 0.7663870464299649,
+        "sensitivity": 0.5701849836779108,
+        "specificity": 0.7857066323797278,
+        "f1": 0.30438571013650884,
+        "confusion": [
+          [
+            524,
+            395
+          ],
+          [
+            2000,
+            7333
+          ]
+        ]
+      },
+      "youden": {
+        "threshold": 0.0772243513137408,
+        "accuracy": 0.6435817401482637,
+        "sensitivity": 0.749727965179543,
+        "specificity": 0.633129754634094,
+        "f1": 0.27384737678855325,
+        "confusion": [
+          [
+            689,
+            230
+          ],
+          [
+            3424,
+            5909
+          ]
+        ]
+      },
+      "at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.9087007413187671,
+        "sensitivity": 0.009793253536452665,
+        "specificity": 0.9972141862209365,
+        "f1": 0.018867924528301886,
+        "confusion": [
+          [
+            9,
+            910
+          ],
+          [
+            26,
+            9307
+          ]
+        ]
+      }
+    },
+    {
+      "model": "Ensemble_36",
+      "oof_auroc": 0.7541421986895925,
+      "oof_auprc": 0.21944953349574509,
+      "constr_sens30": {
+        "threshold": 0.4285146329017743,
+        "accuracy": 0.8584666406554818,
+        "sensitivity": 0.3025027203482046,
+        "specificity": 0.9132111861137898,
+        "f1": 0.27703039362232185,
+        "confusion": [
+          [
+            278,
+            641
+          ],
+          [
+            810,
+            8523
+          ]
+        ]
+      },
+      "constr_sens40": {
+        "threshold": 0.3807823659735341,
+        "accuracy": 0.8215957861880608,
+        "sensitivity": 0.40369967355821545,
+        "specificity": 0.8627450980392157,
+        "f1": 0.2886036561649164,
+        "confusion": [
+          [
+            371,
+            548
+          ],
+          [
+            1281,
+            8052
+          ]
+        ]
+      },
+      "constr_sens50": {
+        "threshold": 0.3495511311904108,
+        "accuracy": 0.7914553257900897,
+        "sensitivity": 0.500544069640914,
+        "specificity": 0.8201007178827815,
+        "f1": 0.30085022890778285,
+        "confusion": [
+          [
+            460,
+            459
+          ],
+          [
+            1679,
+            7654
+          ]
+        ]
+      },
+      "f1_optimal": {
+        "threshold": 0.3467068826375119,
+        "accuracy": 0.7892118611002731,
+        "sensitivity": 0.515778019586507,
+        "specificity": 0.8161362905818065,
+        "f1": 0.30492119652621424,
+        "confusion": [
+          [
+            474,
+            445
+          ],
+          [
+            1716,
+            7617
+          ]
+        ]
+      },
+      "youden": {
+        "threshold": 0.2225151946150645,
+        "accuracy": 0.6136363636363636,
+        "sensitivity": 0.7921653971708379,
+        "specificity": 0.596057002035787,
+        "f1": 0.2687834594794167,
+        "confusion": [
+          [
+            728,
+            191
+          ],
+          [
+            3770,
+            5563
+          ]
+        ]
+      },
+      "at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.8908505657432696,
+        "sensitivity": 0.1588683351468988,
+        "specificity": 0.9629272474016929,
+        "f1": 0.2069454287739192,
+        "confusion": [
+          [
+            146,
+            773
+          ],
+          [
+            346,
+            8987
+          ]
+        ]
+      }
+    }
+  ],
+  "winner": {
+    "model": "Stacking_wide",
+    "rule": "highest train-OOF accuracy at the sens>=0.40 constrained threshold; tie-break OOF AUROC",
+    "oof_constrained40": {
+      "threshold": 0.17226723392732274,
+      "accuracy": 0.8372024970737417,
+      "sensitivity": 0.40696409140369966,
+      "specificity": 0.8795671273974071,
+      "f1": 0.3094745552337609,
+      "confusion": [
+        [
+          374,
+          545
+        ],
+        [
+          1124,
+          8209
+        ]
+      ]
+    }
+  },
+  "test_once": {
+    "auroc": 0.7600477086788796,
+    "auprc": 0.21919972942808685,
+    "brier": 0.07602738130594676,
+    "mean_pred": 0.09095343317175143,
+    "majority_baseline": 0.9102614124073352,
+    "at_constrained40": {
+      "threshold": 0.17248606216344312,
+      "accuracy": 0.833788529067499,
+      "sensitivity": 0.3739130434782609,
+      "specificity": 0.87912558936991,
+      "f1": 0.28762541806020064,
+      "confusion": [
+        [
+          86,
+          144
+        ],
+        [
+          282,
+          2051
+        ]
+      ]
+    },
+    "at_constrained30": {
+      "threshold": 0.199733848702215,
+      "accuracy": 0.8603199375731565,
+      "sensitivity": 0.3130434782608696,
+      "specificity": 0.914273467638234,
+      "f1": 0.2868525896414343,
+      "confusion": [
+        [
+          72,
+          158
+        ],
+        [
+          200,
+          2133
+        ]
+      ]
+    },
+    "at_constrained50": {
+      "threshold": 0.14380877331771266,
+      "accuracy": 0.8033554428404214,
+      "sensitivity": 0.45652173913043476,
+      "specificity": 0.8375482211744535,
+      "f1": 0.29411764705882354,
+      "confusion": [
+        [
+          105,
+          125
+        ],
+        [
+          379,
+          1954
+        ]
+      ]
+    },
+    "at_f1_optimal": {
+      "threshold": 0.15218560625056307,
+      "accuracy": 0.8131096371439719,
+      "sensitivity": 0.43478260869565216,
+      "specificity": 0.8504072010287184,
+      "f1": 0.29455081001472755,
+      "confusion": [
+        [
+          100,
+          130
+        ],
+        [
+          349,
+          1984
+        ]
+      ]
+    },
+    "at_youden": {
+      "threshold": 0.0911427116473582,
+      "accuracy": 0.7073741708934842,
+      "sensitivity": 0.7347826086956522,
+      "specificity": 0.7046720960137163,
+      "f1": 0.31066176470588236,
+      "confusion": [
+        [
+          169,
+          61
+        ],
+        [
+          689,
+          1644
+        ]
+      ]
+    },
+    "at_0.5": {
+      "threshold": 0.5,
+      "accuracy": 0.9094810768630511,
+      "sensitivity": 0.008695652173913044,
+      "specificity": 0.9982854693527646,
+      "f1": 0.01694915254237288,
+      "confusion": [
+        [
+          2,
+          228
+        ],
+        [
+          4,
+          2329
+        ]
+      ]
+    },
+    "thresholds_from_X_fit_OOF": {
+      "constrained40": {
+        "threshold": 0.17248606216344312,
+        "accuracy": 0.8409950006096818,
+        "sensitivity": 0.4,
+        "specificity": 0.8844093222609162,
+        "f1": 0.3107822410147992,
+        "confusion": [
+          [
+            294,
+            441
+          ],
+          [
+            863,
+            6603
+          ]
+        ]
+      },
+      "constrained30": {
+        "threshold": 0.199733848702215,
+        "accuracy": 0.8608706255334715,
+        "sensitivity": 0.3020408163265306,
+        "specificity": 0.9158853469059738,
+        "f1": 0.2801261829652997,
+        "confusion": [
+          [
+            222,
+            513
+          ],
+          [
+            628,
+            6838
+          ]
+        ]
+      },
+      "constrained50": {
+        "threshold": 0.14380877331771266,
+        "accuracy": 0.8095354225094501,
+        "sensitivity": 0.5034013605442177,
+        "specificity": 0.839673185105813,
+        "f1": 0.3214596003475239,
+        "confusion": [
+          [
+            370,
+            365
+          ],
+          [
+            1197,
+            6269
+          ]
+        ]
+      },
+      "f1_optimal": {
+        "threshold": 0.15218560625056307,
+        "accuracy": 0.8230703572735032,
+        "sensitivity": 0.4816326530612245,
+        "specificity": 0.8566836324671846,
+        "f1": 0.32792959703566466,
+        "confusion": [
+          [
+            354,
+            381
+          ],
+          [
+            1070,
+            6396
+          ]
+        ]
+      },
+      "youden": {
+        "threshold": 0.0911427116473582,
+        "accuracy": 0.7062553347152786,
+        "sensitivity": 0.6952380952380952,
+        "specificity": 0.7073399410661666,
+        "f1": 0.2978723404255319,
+        "confusion": [
+          [
+            511,
+            224
+          ],
+          [
+            2185,
+            5281
+          ]
+        ]
+      }
+    }
+  },
+  "runtime_minutes": 37.4,
+  "permutation_importance_top20": [
+    {
+      "feature": "HSAGEIR",
+      "mean": 0.0322,
+      "sd": 0.0039
+    },
+    {
+      "feature": "BMPLEG",
+      "mean": 0.0095,
+      "sd": 0.0031
+    },
+    {
+      "feature": "age_sq",
+      "mean": 0.008,
+      "sd": 0.0026
+    },
+    {
+      "feature": "female",
+      "mean": 0.0063,
+      "sd": 0.002
+    },
+    {
+      "feature": "TBP",
+      "mean": 0.005,
+      "sd": 0.0009
+    },
+    {
+      "feature": "BMPWAIST",
+      "mean": 0.0034,
+      "sd": 0.0012
+    },
+    {
+      "feature": "BMPTHICI",
+      "mean": 0.0028,
+      "sd": 0.0016
+    },
+    {
+      "feature": "BMPBUTTO",
+      "mean": 0.0026,
+      "sd": 0.001
+    },
+    {
+      "feature": "alcohol_total",
+      "mean": 0.0025,
+      "sd": 0.0015
+    },
+    {
+      "feature": "phase_angle",
+      "mean": 0.0024,
+      "sd": 0.0012
+    },
+    {
+      "feature": "I1P",
+      "mean": 0.0024,
+      "sd": 0.0003
+    },
+    {
+      "feature": "HAN6HS",
+      "mean": 0.0022,
+      "sd": 0.0011
+    },
+    {
+      "feature": "gfr_ckdepi2021",
+      "mean": 0.002,
+      "sd": 0.0008
+    },
+    {
+      "feature": "BMPHT",
+      "mean": 0.002,
+      "sd": 0.0006
+    },
+    {
+      "feature": "HTP",
+      "mean": 0.0016,
+      "sd": 0.0019
+    },
+    {
+      "feature": "GHP",
+      "mean": 0.0016,
+      "sd": 0.0003
+    },
+    {
+      "feature": "BMPSUP",
+      "mean": 0.0016,
+      "sd": 0.0004
+    },
+    {
+      "feature": "APPSI",
+      "mean": 0.0015,
+      "sd": 0.0032
+    },
+    {
+      "feature": "LYP",
+      "mean": 0.0014,
+      "sd": 0.0007
+    },
+    {
+      "feature": "BMPWHR",
+      "mean": 0.0014,
+      "sd": 0.0008
+    }
+  ]
+}

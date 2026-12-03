@@ -1,0 +1,939 @@
+{
+  "data": "NHANES III only (CDC public-use files, 1988-1994). UCI 319 dataset NOT used (removed by user decision 2026-11-12).",
+  "outcome_primary": "GUPFDX1R in {03,04,05} (gallstones) vs 01 (normal); codes 02/07/08/13-16 excluded.",
+  "outcome_sensitivity": "Gallstone disease: GUPFDX1R in {03,04,05,07,08} vs 01; codes 02/13-16 excluded.",
+  "sex_coding": "HSSEX 1 = Male, 2 = Female (CDC exam codebook).",
+  "metric_note": "Prevalence ~9%: raw accuracy is misleading (majority baseline ~91% with zero cases found). Selection and tuning use AUROC + AUPRC primarily (F1 secondary); accuracy is reported with this caveat, never as the headline.",
+  "features": [
+    "HSAGEIR",
+    "female",
+    "diabetes",
+    "thyroid",
+    "chf",
+    "BMPHT",
+    "BMPWT",
+    "BMPBMI",
+    "BMPWAIST",
+    "PEP12A1",
+    "PEP12B1",
+    "ht2_over_R",
+    "SGP",
+    "TCP",
+    "HDP",
+    "TGP",
+    "ASPSI",
+    "ATPSI",
+    "APPSI",
+    "CEP",
+    "CRP",
+    "HGP",
+    "VDP",
+    "gfr_ckdepi2021",
+    "fasting_flag"
+  ],
+  "features_excluded": {
+    "LDL_LCP": "58.2% missing (fasting-morning subsample only); sensitivity model only.",
+    "GUPHSPFR_steatosis": "Ultrasound-derived (same exam); not available at pre-imaging triage; sensitivity model only.",
+    "HAJ9_HAJ12": "Self-reported gallstone history/surgery \u2014 outcome leakage; never used.",
+    "GUPQ_GUPTDX_GUPR1": "Ultrasound measurements from the same exam \u2014 leakage; never used."
+  },
+  "fasting_handling": "Fasting flag (PHPFAST >= 8 h) included as a feature; sample NOT restricted to fasted participants.",
+  "derived_features": {
+    "ht2_over_R": "BMPHT^2 / PEP12A1 (impedance index, TBW proxy).",
+    "gfr_ckdepi2021": "CKD-EPI 2021 race-free eGFR from CEP + age + sex.",
+    "fasting_flag": "PHPFAST >= 8 h."
+  },
+  "n_primary_population": 12815,
+  "n_primary_positive": 1149,
+  "prevalence_primary": 0.08966055403823645,
+  "n_disease_population": 13685,
+  "n_disease_positive": 2019,
+  "split": {
+    "method": "stratified 80/20, seed 42",
+    "n_train": 10252,
+    "n_test": 2563,
+    "train_prevalence": 0.08964104564962934,
+    "test_prevalence": 0.08973858759266484,
+    "fit_n": 8201,
+    "cal_prob_n": 1025,
+    "cal_conf_n": 1026
+  },
+  "missingness_pct_primary": {
+    "HSAGEIR": 0.0,
+    "female": 0.0,
+    "diabetes": 0.0,
+    "thyroid": 0.0,
+    "chf": 0.0,
+    "BMPHT": 0.1,
+    "BMPWT": 0.1,
+    "BMPBMI": 0.2,
+    "BMPWAIST": 3.2,
+    "PEP12A1": 8.8,
+    "PEP12B1": 8.8,
+    "ht2_over_R": 8.8,
+    "SGP": 5.7,
+    "TCP": 4.6,
+    "HDP": 5.3,
+    "TGP": 4.9,
+    "ASPSI": 5.6,
+    "ATPSI": 5.6,
+    "APPSI": 5.7,
+    "CEP": 5.7,
+    "CRP": 5.2,
+    "HGP": 4.2,
+    "VDP": 4.1,
+    "gfr_ckdepi2021": 5.7,
+    "fasting_flag": 0.0
+  },
+  "cv_results_train_only": {
+    "LogisticRegression": {
+      "cv_auroc_mean": 0.7512743795614776,
+      "cv_auroc_sd": 0.01376694316719551,
+      "cv_auprc_mean": 0.2239982364693866,
+      "cv_auprc_sd": 0.020129144791841327,
+      "cv_acc_mean": 0.6880610766907278,
+      "cv_acc_sd": 0.011479073783991876
+    },
+    "RandomForest": {
+      "cv_auroc_mean": 0.7441,
+      "cv_auroc_sd": 0.013,
+      "cv_auprc_mean": 0.217,
+      "cv_auprc_sd": 0.0229,
+      "cv_acc_mean": 0.9031,
+      "cv_acc_sd": 0.0038
+    },
+    "XGBoost": {
+      "cv_auroc_mean": 0.7289,
+      "cv_auroc_sd": 0.0159,
+      "cv_auprc_mean": 0.2025,
+      "cv_auprc_sd": 0.0214,
+      "cv_acc_mean": 0.761,
+      "cv_acc_sd": 0.0123
+    },
+    "LightGBM": {
+      "cv_auroc_mean": 0.7139,
+      "cv_auroc_sd": 0.0153,
+      "cv_auprc_mean": 0.1872,
+      "cv_auprc_sd": 0.0169,
+      "cv_acc_mean": 0.8457,
+      "cv_acc_sd": 0.0096
+    },
+    "CatBoost": {
+      "cv_auroc_mean": 0.7417291155053041,
+      "cv_auroc_sd": 0.012798401425283434,
+      "cv_auprc_mean": 0.2133184591317736,
+      "cv_auprc_sd": 0.020419867705261177,
+      "cv_acc_mean": 0.7504227245880455,
+      "cv_acc_sd": 0.01164530580087458
+    }
+  },
+  "cv_selection_combined_rank": {
+    "LogisticRegression": 1.0,
+    "RandomForest": 2.0,
+    "XGBoost": 4.0,
+    "LightGBM": 5.0,
+    "CatBoost": 3.0
+  },
+  "cv_winner": "LogisticRegression",
+  "tuning": {
+    "method": "40 random configs, 5-fold CV on TRAIN ONLY; top 5 re-checked by repeated 5-fold x 3 CV on TRAIN ONLY; selection by combined AUROC+AUPRC rank, then repeated-CV AUROC/AUPRC.",
+    "tuned_config": {
+      "C": 0.036664218320637196,
+      "class_weight": null,
+      "penalty": "l2",
+      "solver": "lbfgs",
+      "max_iter": 2000
+    },
+    "tuned_repeated_cv": {
+      "{'C': 1.2604664585649452, 'class_weight': None, 'penalty': 'l2', 'solver': 'lbfgs', 'max_iter': 2000}": {
+        "cv_auroc_mean": 0.7516574294950554,
+        "cv_auroc_sd": 0.014278775733599869,
+        "cv_auprc_mean": 0.22600790952419128,
+        "cv_auprc_sd": 0.02049161529665277
+      },
+      "{'C': 0.036664218320637196, 'class_weight': None, 'penalty': 'l2', 'solver': 'lbfgs', 'max_iter': 2000}": {
+        "cv_auroc_mean": 0.7520579263530435,
+        "cv_auroc_sd": 0.01465318782712873,
+        "cv_auprc_mean": 0.22545373717717437,
+        "cv_auprc_sd": 0.01952772364027865
+      },
+      "{'C': 0.44677528179739034, 'class_weight': None, 'penalty': 'l2', 'solver': 'lbfgs', 'max_iter': 2000}": {
+        "cv_auroc_mean": 0.751606127447014,
+        "cv_auroc_sd": 0.01419530597473111,
+        "cv_auprc_mean": 0.2257122053242484,
+        "cv_auprc_sd": 0.020179760387282846
+      },
+      "{'C': 0.11400863701127316, 'class_weight': None, 'penalty': 'l2', 'solver': 'lbfgs', 'max_iter': 2000}": {
+        "cv_auroc_mean": 0.7518517540977382,
+        "cv_auroc_sd": 0.01437625387184894,
+        "cv_auprc_mean": 0.22542922702384569,
+        "cv_auprc_sd": 0.01985689997115239
+      },
+      "{'C': 0.050190728339613154, 'class_weight': None, 'penalty': 'l2', 'solver': 'lbfgs', 'max_iter': 2000}": {
+        "cv_auroc_mean": 0.7520051077031439,
+        "cv_auroc_sd": 0.01455759151201807,
+        "cv_auprc_mean": 0.22540052569337954,
+        "cv_auprc_sd": 0.019703478606797005
+      }
+    },
+    "untuned_repeated_cv": {
+      "cv_auroc_mean": 0.7512743795614776,
+      "cv_auroc_sd": 0.01376694316719551,
+      "cv_auprc_mean": 0.2239982364693866,
+      "cv_auprc_sd": 0.020129144791841327,
+      "cv_acc_mean": 0.6880610766907278,
+      "cv_acc_sd": 0.011479073783991876
+    }
+  },
+  "untuned_winner": {
+    "tag": "UNTUNED WINNER",
+    "frozen_threshold": 0.44995563643226216,
+    "calibration_brier_train_oof": {
+      "uncalibrated": {
+        "brier_mean": 0.2018807867002375,
+        "brier_sd": 0.0048039258365658675
+      },
+      "sigmoid": {
+        "brier_mean": 0.075862272364979,
+        "brier_sd": 0.0014632875303303284
+      },
+      "isotonic": {
+        "brier_mean": 0.07628774889354636,
+        "brier_sd": 0.001943805725033153
+      }
+    },
+    "calibration_method": "sigmoid",
+    "test_once": {
+      "n_test": 2563,
+      "n_positive_test": 230,
+      "prevalence_test": 0.08973858759266484,
+      "accuracy": 0.6418259851736247,
+      "balanced_accuracy": 0.6876414021878903,
+      "auroc": 0.7457313777744645,
+      "auprc": 0.2161641325711237,
+      "f1_present": 0.2714285714285714,
+      "sensitivity_recall": 0.7434782608695653,
+      "specificity": 0.6318045435062152,
+      "ppv_precision": 0.16601941747572815,
+      "npv": 0.9615133724722765,
+      "brier_calibrated": 0.07601100629172373,
+      "brier_uncalibrated": 0.20082531425749892,
+      "ece_calibrated": 0.014193863167038138,
+      "ece_uncalibrated": 0.3225285489720141,
+      "confusion_present_first": [
+        [
+          171,
+          59
+        ],
+        [
+          859,
+          1474
+        ]
+      ],
+      "frozen_threshold_youden_oof": 0.44995563643226216,
+      "calibration_method": "sigmoid",
+      "majority_baseline_accuracy": 0.9102614124073352
+    },
+    "conformal": {
+      "alpha": 0.1,
+      "target_coverage": 0.9,
+      "n_calibration": 1026,
+      "qhat": 0.30431984992066263,
+      "empirical_coverage_test": 0.9051892313694889,
+      "mean_set_size": 0.9933671478735856,
+      "pct_singleton": 0.9933671478735856,
+      "pct_both": 0.0,
+      "pct_empty": 0.006632852126414358,
+      "rule_out_n": 2546,
+      "rule_out_per_100": 99.33671478735856,
+      "rule_out_miss_rate": 0.08876669285153181,
+      "rule_out_missed_stones": 226,
+      "rule_in_n": 0,
+      "rule_in_precision": 0.0,
+      "both_n": 0
+    },
+    "subgroups_test": {
+      "sex": {
+        "Female": {
+          "n": 1326,
+          "prevalence": 0.11010558069381599,
+          "accuracy": 0.5407239819004525,
+          "coverage": 0.8800904977375565,
+          "mean_set_size": 0.9871794871794872,
+          "auroc": 0.7006442999767819,
+          "auprc": 0.22441245555906958,
+          "sensitivity": 0.7602739726027398,
+          "specificity": 0.5135593220338983
+        },
+        "Male": {
+          "n": 1237,
+          "prevalence": 0.06790622473726758,
+          "accuracy": 0.7502021018593371,
+          "coverage": 0.9320937752627324,
+          "mean_set_size": 1.0,
+          "auroc": 0.782048899351588,
+          "auprc": 0.21138979223533264,
+          "sensitivity": 0.7142857142857143,
+          "specificity": 0.7528187337380746
+        }
+      },
+      "age_band": {
+        "20-39": {
+          "n": 1316,
+          "prevalence": 0.041033434650455926,
+          "accuracy": 0.8693009118541033,
+          "coverage": 0.958966565349544,
+          "mean_set_size": 1.0,
+          "auroc": 0.6812378939954217,
+          "auprc": 0.08878993112309994,
+          "sensitivity": 0.2777777777777778,
+          "specificity": 0.8946117274167987
+        },
+        "40-59": {
+          "n": 767,
+          "prevalence": 0.09647979139504563,
+          "accuracy": 0.5019556714471969,
+          "coverage": 0.9022164276401564,
+          "mean_set_size": 0.9973924380704041,
+          "auroc": 0.6757536757536756,
+          "auprc": 0.18668378798342433,
+          "sensitivity": 0.7702702702702703,
+          "specificity": 0.47330447330447334
+        },
+        "60-74": {
+          "n": 480,
+          "prevalence": 0.2125,
+          "accuracy": 0.24166666666666667,
+          "coverage": 0.7625,
+          "mean_set_size": 0.96875,
+          "auroc": 0.6116557734204793,
+          "auprc": 0.2799490820979877,
+          "sensitivity": 0.9705882352941176,
+          "specificity": 0.044973544973545
+        }
+      },
+      "bmi_band": {
+        "<25": {
+          "n": 1055,
+          "prevalence": 0.06445497630331753,
+          "accuracy": 0.7611374407582938,
+          "coverage": 0.9345971563981043,
+          "mean_set_size": 0.9990521327014218,
+          "auroc": 0.7281721199117945,
+          "auprc": 0.197186329584023,
+          "sensitivity": 0.5735294117647058,
+          "specificity": 0.7740628166160081
+        },
+        "25-<30": {
+          "n": 879,
+          "prevalence": 0.08873720136518772,
+          "accuracy": 0.6245733788395904,
+          "coverage": 0.9089874857792947,
+          "mean_set_size": 0.9965870307167235,
+          "auroc": 0.7566183296520376,
+          "auprc": 0.2249135462439321,
+          "sensitivity": 0.7692307692307693,
+          "specificity": 0.6104868913857677
+        },
+        "\u226530": {
+          "n": 625,
+          "prevalence": 0.1328,
+          "accuracy": 0.4656,
+          "coverage": 0.8512,
+          "mean_set_size": 0.9808,
+          "auroc": 0.6843017827768639,
+          "auprc": 0.22801462789631244,
+          "sensitivity": 0.8554216867469879,
+          "specificity": 0.40590405904059046
+        }
+      }
+    },
+    "permutation_importance": [
+      {
+        "feature": "HSAGEIR",
+        "auroc_drop": 0.1290855476118396
+      },
+      {
+        "feature": "ht2_over_R",
+        "auroc_drop": 0.07002515078829101
+      },
+      {
+        "feature": "BMPBMI",
+        "auroc_drop": 0.05625713187862423
+      },
+      {
+        "feature": "APPSI",
+        "auroc_drop": 0.04815298898488626
+      },
+      {
+        "feature": "PEP12A1",
+        "auroc_drop": 0.045684485689667334
+      },
+      {
+        "feature": "female",
+        "auroc_drop": 0.04164900677674024
+      },
+      {
+        "feature": "BMPWAIST",
+        "auroc_drop": 0.04133200204932358
+      },
+      {
+        "feature": "BMPWT",
+        "auroc_drop": 0.03959764560676282
+      },
+      {
+        "feature": "gfr_ckdepi2021",
+        "auroc_drop": 0.03848594583265421
+      },
+      {
+        "feature": "CEP",
+        "auroc_drop": 0.03768746652383511
+      },
+      {
+        "feature": "SGP",
+        "auroc_drop": 0.021937658647912316
+      },
+      {
+        "feature": "HDP",
+        "auroc_drop": 0.021079504436319674
+      },
+      {
+        "feature": "TGP",
+        "auroc_drop": 0.014188945297035516
+      },
+      {
+        "feature": "ASPSI",
+        "auroc_drop": 0.01076185929531226
+      },
+      {
+        "feature": "ATPSI",
+        "auroc_drop": 0.010045760462029407
+      },
+      {
+        "feature": "PEP12B1",
+        "auroc_drop": 0.009831221909131205
+      },
+      {
+        "feature": "TCP",
+        "auroc_drop": 0.008523613795673212
+      },
+      {
+        "feature": "BMPHT",
+        "auroc_drop": 0.008071248922940866
+      },
+      {
+        "feature": "CRP",
+        "auroc_drop": 0.005845811695116632
+      },
+      {
+        "feature": "diabetes",
+        "auroc_drop": 0.0020740667427401327
+      },
+      {
+        "feature": "HGP",
+        "auroc_drop": 0.001560280384714019
+      },
+      {
+        "feature": "chf",
+        "auroc_drop": 0.0013617521715843738
+      },
+      {
+        "feature": "fasting_flag",
+        "auroc_drop": 0.0004937006590438719
+      },
+      {
+        "feature": "VDP",
+        "auroc_drop": -0.00012458955310767905
+      },
+      {
+        "feature": "thyroid",
+        "auroc_drop": -0.00044072098926425387
+      }
+    ]
+  },
+  "tuned_winner_final": {
+    "tag": "TUNED WINNER",
+    "frozen_threshold": 0.0881131862661364,
+    "calibration_brier_train_oof": {
+      "uncalibrated": {
+        "brier_mean": 0.07597884518040873,
+        "brier_sd": 0.00186502461943102
+      },
+      "sigmoid": {
+        "brier_mean": 0.07725859508369197,
+        "brier_sd": 0.0020375752119769146
+      },
+      "isotonic": {
+        "brier_mean": 0.07591566019736098,
+        "brier_sd": 0.0016515931216255161
+      }
+    },
+    "calibration_method": "isotonic",
+    "test_once": {
+      "n_test": 2563,
+      "n_positive_test": 230,
+      "prevalence_test": 0.08973858759266484,
+      "accuracy": 0.684354272337105,
+      "balanced_accuracy": 0.6992443019810284,
+      "auroc": 0.7430086285618442,
+      "auprc": 0.19385576367820126,
+      "f1_present": 0.2897278314310799,
+      "sensitivity_recall": 0.717391304347826,
+      "specificity": 0.6810972996142306,
+      "ppv_precision": 0.18151815181518152,
+      "npv": 0.9607013301088271,
+      "brier_calibrated": 0.08030756001450336,
+      "brier_uncalibrated": 0.07651109189834432,
+      "ece_calibrated": 0.019799848615793283,
+      "ece_uncalibrated": 0.014036138410763076,
+      "confusion_present_first": [
+        [
+          165,
+          65
+        ],
+        [
+          744,
+          1589
+        ]
+      ],
+      "frozen_threshold_youden_oof": 0.0881131862661364,
+      "calibration_method": "isotonic",
+      "majority_baseline_accuracy": 0.9102614124073352
+    },
+    "conformal": {
+      "alpha": 0.1,
+      "target_coverage": 0.9,
+      "n_calibration": 1026,
+      "qhat": 0.49909868248685285,
+      "empirical_coverage_test": 0.9036285602809208,
+      "mean_set_size": 0.9964884900507218,
+      "pct_singleton": 0.9964884900507218,
+      "pct_both": 0.0,
+      "pct_empty": 0.00351150994927819,
+      "rule_out_n": 2534,
+      "rule_out_per_100": 98.86851346078814,
+      "rule_out_miss_rate": 0.08800315706393054,
+      "rule_out_missed_stones": 223,
+      "rule_in_n": 20,
+      "rule_in_precision": 0.25,
+      "both_n": 0
+    },
+    "subgroups_test": {
+      "sex": {
+        "Female": {
+          "n": 1326,
+          "prevalence": 0.11010558069381599,
+          "accuracy": 0.6108597285067874,
+          "coverage": 0.8785822021116139,
+          "mean_set_size": 0.9947209653092006,
+          "auroc": 0.6918911074994196,
+          "auprc": 0.1945250570316442,
+          "sensitivity": 0.7328767123287672,
+          "specificity": 0.5957627118644068
+        },
+        "Male": {
+          "n": 1237,
+          "prevalence": 0.06790622473726758,
+          "accuracy": 0.7631366208569119,
+          "coverage": 0.9304769603880356,
+          "mean_set_size": 0.9983831851253031,
+          "auroc": 0.7853890472060463,
+          "auprc": 0.19622163651508892,
+          "sensitivity": 0.6904761904761905,
+          "specificity": 0.7684301821335646
+        }
+      },
+      "age_band": {
+        "20-39": {
+          "n": 1316,
+          "prevalence": 0.041033434650455926,
+          "accuracy": 0.9095744680851063,
+          "coverage": 0.958966565349544,
+          "mean_set_size": 1.0,
+          "auroc": 0.663570464283618,
+          "auprc": 0.07249410895408007,
+          "sensitivity": 0.24074074074074073,
+          "specificity": 0.9381933438985737
+        },
+        "40-59": {
+          "n": 767,
+          "prevalence": 0.09647979139504563,
+          "accuracy": 0.5723598435462842,
+          "coverage": 0.9009126466753585,
+          "mean_set_size": 0.9973924380704041,
+          "auroc": 0.6827736827736827,
+          "auprc": 0.17255062613253142,
+          "sensitivity": 0.7297297297297297,
+          "specificity": 0.5555555555555556
+        },
+        "60-74": {
+          "n": 480,
+          "prevalence": 0.2125,
+          "accuracy": 0.24583333333333332,
+          "coverage": 0.75625,
+          "mean_set_size": 0.9854166666666667,
+          "auroc": 0.5858102500259363,
+          "auprc": 0.24879072545399453,
+          "sensitivity": 0.9607843137254902,
+          "specificity": 0.05291005291005291
+        }
+      },
+      "bmi_band": {
+        "<25": {
+          "n": 1055,
+          "prevalence": 0.06445497630331753,
+          "accuracy": 0.7943127962085308,
+          "coverage": 0.9345971563981043,
+          "mean_set_size": 0.9990521327014218,
+          "auroc": 0.7284477620835569,
+          "auprc": 0.17170425591405722,
+          "sensitivity": 0.5441176470588235,
+          "specificity": 0.8115501519756839
+        },
+        "25-<30": {
+          "n": 879,
+          "prevalence": 0.08873720136518772,
+          "accuracy": 0.6700796359499431,
+          "coverage": 0.9101251422070534,
+          "mean_set_size": 1.0,
+          "auroc": 0.7570184705016165,
+          "auprc": 0.20084957424158298,
+          "sensitivity": 0.717948717948718,
+          "specificity": 0.6654182272159801
+        },
+        "\u226530": {
+          "n": 625,
+          "prevalence": 0.1328,
+          "accuracy": 0.52,
+          "coverage": 0.8448,
+          "mean_set_size": 0.9872,
+          "auroc": 0.6793446850131151,
+          "auprc": 0.20733116546033195,
+          "sensitivity": 0.8554216867469879,
+          "specificity": 0.46863468634686345
+        }
+      }
+    },
+    "permutation_importance": [
+      {
+        "feature": "HSAGEIR",
+        "auroc_drop": 0.11658263664097243
+      },
+      {
+        "feature": "BMPWAIST",
+        "auroc_drop": 0.037807107426468846
+      },
+      {
+        "feature": "female",
+        "auroc_drop": 0.02451445005938374
+      },
+      {
+        "feature": "TGP",
+        "auroc_drop": 0.007540578933885966
+      },
+      {
+        "feature": "HDP",
+        "auroc_drop": 0.007185440488111539
+      },
+      {
+        "feature": "TCP",
+        "auroc_drop": 0.004738769474395022
+      },
+      {
+        "feature": "PEP12B1",
+        "auroc_drop": 0.004566148901981737
+      },
+      {
+        "feature": "BMPBMI",
+        "auroc_drop": 0.0024073729070118845
+      },
+      {
+        "feature": "chf",
+        "auroc_drop": 0.0021547006357559794
+      },
+      {
+        "feature": "APPSI",
+        "auroc_drop": 0.0021142381407046164
+      },
+      {
+        "feature": "ASPSI",
+        "auroc_drop": 0.0017104864814512343
+      },
+      {
+        "feature": "ht2_over_R",
+        "auroc_drop": 0.0016310169767820293
+      },
+      {
+        "feature": "HGP",
+        "auroc_drop": 0.0014872150159521036
+      },
+      {
+        "feature": "ATPSI",
+        "auroc_drop": 0.001366118627884716
+      },
+      {
+        "feature": "diabetes",
+        "auroc_drop": 0.0011777788127896095
+      },
+      {
+        "feature": "gfr_ckdepi2021",
+        "auroc_drop": 0.0009952609394284439
+      },
+      {
+        "feature": "BMPWT",
+        "auroc_drop": 0.0008724179688409106
+      },
+      {
+        "feature": "CEP",
+        "auroc_drop": 0.0008549521436388763
+      },
+      {
+        "feature": "CRP",
+        "auroc_drop": 0.000728033813837492
+      },
+      {
+        "feature": "fasting_flag",
+        "auroc_drop": 0.000376097436016809
+      },
+      {
+        "feature": "PEP12A1",
+        "auroc_drop": -6.666123285442582e-05
+      },
+      {
+        "feature": "SGP",
+        "auroc_drop": -0.00014351086374331246
+      },
+      {
+        "feature": "thyroid",
+        "auroc_drop": -0.00030012109638807296
+      },
+      {
+        "feature": "BMPHT",
+        "auroc_drop": -0.000359795999161705
+      },
+      {
+        "feature": "VDP",
+        "auroc_drop": -0.0004430497659580035
+      }
+    ]
+  },
+  "sensitivity_analyses": {
+    "gallstone_disease": {
+      "note": "Outcome = GUPFDX1R in {03,04,05,07,08} vs 01; codes 02/13-16 excluded.",
+      "n": 13685,
+      "n_test": 2737,
+      "prevalence": 0.1475337961271465,
+      "calibration_method": "uncalibrated",
+      "frozen_threshold": 0.12842561633851846,
+      "accuracy": 0.670076726342711,
+      "auroc": 0.7824689241320189,
+      "auprc": 0.34774700565337546,
+      "f1_present": 0.4055299539170507,
+      "sensitivity": 0.7623762376237624,
+      "specificity": 0.6540934419202743,
+      "brier": 0.1105610566456794,
+      "ece": 0.016916934541714113,
+      "confusion_present_first": [
+        [
+          308,
+          96
+        ],
+        [
+          807,
+          1526
+        ]
+      ],
+      "majority_baseline_accuracy": 0.8523931311655097
+    },
+    "ldl_fasting_subsample": {
+      "note": "Complete-case on LDL availability (fasting morning subsample).",
+      "n": 5337,
+      "n_test": 1068,
+      "prevalence": 0.08862656923365186,
+      "calibration_method": "isotonic",
+      "frozen_threshold": 0.07555216102991101,
+      "accuracy": 0.6114232209737828,
+      "auroc": 0.7161681181370694,
+      "auprc": 0.18329192678010017,
+      "f1_present": 0.24408014571949,
+      "sensitivity": 0.7052631578947368,
+      "specificity": 0.6022610483042138,
+      "brier": 0.07763842963715596,
+      "ece": 0.01861829671815439,
+      "confusion_present_first": [
+        [
+          67,
+          28
+        ],
+        [
+          387,
+          586
+        ]
+      ],
+      "majority_baseline_accuracy": 0.9110486891385767
+    },
+    "with_hfa_steatosis": {
+      "note": "Ultrasound-derived feature; NOT available at pre-imaging triage. Sensitivity only \u2014 quantifies what the ultrasound itself adds.",
+      "n": 12815,
+      "n_test": 2563,
+      "prevalence": 0.08966055403823645,
+      "calibration_method": "uncalibrated",
+      "frozen_threshold": 0.08436829832096857,
+      "accuracy": 0.6746000780335544,
+      "auroc": 0.7500587040384651,
+      "auprc": 0.21116386881418003,
+      "f1_present": 0.28350515463917525,
+      "sensitivity": 0.717391304347826,
+      "specificity": 0.6703814830690099,
+      "brier": 0.0766553637933369,
+      "ece": 0.01150541306923783,
+      "confusion_present_first": [
+        [
+          165,
+          65
+        ],
+        [
+          769,
+          1564
+        ]
+      ],
+      "majority_baseline_accuracy": 0.9102614124073352
+    }
+  },
+  "test_evaluations": "Two pre-registered test evaluations (untuned winner, tuned winner). No selection decision was made on test. Sensitivity analyses reuse the same test patients with different outcomes/features and are descriptive, not independent validation.",
+  "limitations": [
+    "Unweighted analysis (MEC exam weights WTPFEX6 not in the analysis sample); estimates describe the examined sample, not the US population.",
+    "NHANES III is a 1988-1994 US population sample; transportability to present-day clinic populations is untested (NHANES 2017-2023 is a later step).",
+    "CRP is left-censored at the 0.21 mg/dL detection limit (66% of measured values at the limit).",
+    "BIA is single-frequency (50 kHz) resistance + reactance only; no ECW/ICW or segmental values.",
+    "Glucose/triglycerides are non-fasting in ~38% of participants; handled with a fasting flag, not restriction."
+  ],
+  "mondrian_conformal": {
+    "why": "Marginal split-conformal at 90% is not a safe triage layer at 9% prevalence: the guarantee is met almost entirely through the majority class (~99% singleton {negative} sets; rule-out miss rate 8.8%, i.e. the base rate). Mondrian (class-conditional) conformal enforces coverage WITHIN each class, so the rule-out arm has a controlled miss rate.",
+    "method": "Per-class nonconformity quantiles from the cal-conf half of TRAIN only (n=1,026); tuned winner + isotonic calibration; test evaluated descriptively, no selection on test.",
+    "variant_90_90": {
+      "variant": "90% within each class",
+      "alpha_positive": 0.1,
+      "alpha_negative": 0.1,
+      "n_cal_positive": 92,
+      "n_cal_negative": 934,
+      "q_positive": 0.9591836734693877,
+      "q_negative": 0.19135802469135801,
+      "coverage_overall": 0.9317206398751463,
+      "coverage_positive_class": 0.9043478260869565,
+      "coverage_negative_class": 0.9344192027432491,
+      "mean_set_size": 1.59071400702302,
+      "pct_singleton": 0.4092859929769801,
+      "pct_both": 0.5907140070230199,
+      "pct_empty": 0.0,
+      "rule_out_n": 845,
+      "rule_out_per_100": 32.96917674600078,
+      "rule_out_miss_rate": 0.02603550295857988,
+      "rule_out_missed_stones": 22,
+      "rule_in_n": 204,
+      "rule_in_precision": 0.25,
+      "subgroup_coverage": {
+        "sex": {
+          "Female": {
+            "n": 1326,
+            "coverage": 0.9027149321266968
+          },
+          "Male": {
+            "n": 1237,
+            "coverage": 0.9628132578819725
+          }
+        },
+        "age_band": {
+          "20-39": {
+            "n": 1316,
+            "coverage": 0.9817629179331308
+          },
+          "40-59": {
+            "n": 767,
+            "coverage": 0.9595827900912647
+          },
+          "60-74": {
+            "n": 480,
+            "coverage": 0.75
+          }
+        },
+        "bmi_band": {
+          "<25": {
+            "n": 1055,
+            "coverage": 0.9611374407582939
+          },
+          "25-<30": {
+            "n": 879,
+            "coverage": 0.944254835039818
+          },
+          "\u226530": {
+            "n": 625,
+            "coverage": 0.8672
+          }
+        }
+      }
+    },
+    "variant_safe_ruleout_95_90": {
+      "variant": "safe rule-out: 95% within positives, 90% within negatives",
+      "alpha_positive": 0.05,
+      "alpha_negative": 0.1,
+      "n_cal_positive": 92,
+      "n_cal_negative": 934,
+      "q_positive": 0.9878787878787879,
+      "q_negative": 0.19135802469135801,
+      "coverage_overall": 0.9364026531408506,
+      "coverage_positive_class": 0.9565217391304348,
+      "coverage_negative_class": 0.9344192027432491,
+      "mean_set_size": 1.7366367538041358,
+      "pct_singleton": 0.2633632461958642,
+      "pct_both": 0.7366367538041357,
+      "pct_empty": 0.0,
+      "rule_out_n": 471,
+      "rule_out_per_100": 18.37690206788919,
+      "rule_out_miss_rate": 0.021231422505307854,
+      "rule_out_missed_stones": 10,
+      "rule_in_n": 204,
+      "rule_in_precision": 0.25,
+      "subgroup_coverage": {
+        "sex": {
+          "Female": {
+            "n": 1326,
+            "coverage": 0.9095022624434389
+          },
+          "Male": {
+            "n": 1237,
+            "coverage": 0.9652384801940178
+          }
+        },
+        "age_band": {
+          "20-39": {
+            "n": 1316,
+            "coverage": 0.9893617021276596
+          },
+          "40-59": {
+            "n": 767,
+            "coverage": 0.9621903520208605
+          },
+          "60-74": {
+            "n": 480,
+            "coverage": 0.75
+          }
+        },
+        "bmi_band": {
+          "<25": {
+            "n": 1055,
+            "coverage": 0.9677725118483412
+          },
+          "25-<30": {
+            "n": 879,
+            "coverage": 0.9476678043230944
+          },
+          "\u226530": {
+            "n": 625,
+            "coverage": 0.8704
+          }
+        }
+      }
+    }
+  }
+}
